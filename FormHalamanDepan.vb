@@ -4,14 +4,20 @@ Public Class FormHalamanDepan
 
     Private Sub FormHalamanDepan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
+        TimerJam.Enabled = True
+        TimerJam.Interval = 1000
+
         LabelNamaDanRole.Visible = False
-        LabelTanggalDanWaktu.Visible = False
         PictureBoxRole.Visible = False
         LabelNamaLengkap.Visible = False
 
     End Sub
 
+    Private Sub TimerJam_Tick(sender As Object, e As EventArgs) Handles TimerJam.Tick
 
+        LabelTanggalDanWaktu.Text = DateTime.Now.ToString("dddd, dd MMMM yyyy | HH:mm:ss")
+
+    End Sub
 
     'TextBox Nama Pengguna Kalau di Klik akan hilang isinya dan warnana berubah
     Private Sub txtNamaPengguna_Enter(sender As Object, e As EventArgs) Handles txtNamaPengguna.Enter
@@ -70,7 +76,7 @@ Public Class FormHalamanDepan
         Dim password As String = txtKataSandi.Text
 
         ' 2. Preventif kalau inputnya kosong
-        If username = "" OrElse password = "" Then
+        If username = "Nama Pengguna" OrElse password = "Kata Sandi" Then
             MessageBox.Show(
             "Username dan password tidak boleh kosong!",
             "Peringatan",
@@ -158,6 +164,10 @@ Public Class FormHalamanDepan
                                 LabelNamaLengkap.Visible = True
                                 LabelNamaLengkap.Text = nama
 
+                                txtNamaPengguna.Visible = False
+                                txtKataSandi.Visible = False
+                                btnLogin.Visible = False
+
                             Case "petugas"
 
                                 LabelNamaDanRole.Visible = True
@@ -168,6 +178,10 @@ Public Class FormHalamanDepan
 
                                 LabelNamaLengkap.Visible = True
                                 LabelNamaLengkap.Text = nama
+
+                                txtNamaPengguna.Visible = False
+                                txtKataSandi.Visible = False
+                                btnLogin.Visible = False
 
                         End Select
 
@@ -205,4 +219,31 @@ Public Class FormHalamanDepan
 
     End Sub
 
+    Sub txtPintasanGridView_Enter(sender As Object, e As EventArgs) Handles txtPintasanGridView.Enter
+
+        If txtPintasanGridView.Text = "Cari" Then
+
+            txtPintasanGridView.Text = ""
+            txtPintasanGridView.ForeColor = SystemColors.ControlText
+
+        End If
+
+    End Sub
+
+    Sub txtPintasanGridView_Leave(Sender As Object, e As EventArgs) Handles txtPintasanGridView.Leave
+
+        If txtPintasanGridView.Text.Trim() = "" Then
+
+            txtPintasanGridView.Text = "Cari"
+            txtPintasanGridView.ForeColor = SystemColors.ScrollBar
+
+        End If
+
+    End Sub
+
+    Private Sub PictureBoxRole_Click(sender As Object, e As EventArgs) Handles PictureBoxRole.Click
+
+        dropdownUser.Show(PictureBoxRole, New Point(0, PictureBoxRole.Height))
+
+    End Sub
 End Class
