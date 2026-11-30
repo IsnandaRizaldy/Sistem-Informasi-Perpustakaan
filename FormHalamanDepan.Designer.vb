@@ -117,14 +117,14 @@ Partial Class FormHalamanDepan
         PanelHeader.Dock = DockStyle.Top
         PanelHeader.Location = New Point(0, 0)
         PanelHeader.Name = "PanelHeader"
-        PanelHeader.Size = New Size(1472, 125)
+        PanelHeader.Size = New Size(1062, 125)
         PanelHeader.TabIndex = 0
         ' 
         ' txtKataSandi
         ' 
         txtKataSandi.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         txtKataSandi.ForeColor = SystemColors.ScrollBar
-        txtKataSandi.Location = New Point(645, 46)
+        txtKataSandi.Location = New Point(247, 46)
         txtKataSandi.Name = "txtKataSandi"
         txtKataSandi.Size = New Size(207, 27)
         txtKataSandi.TabIndex = 8
@@ -134,7 +134,7 @@ Partial Class FormHalamanDepan
         ' 
         txtNamaPengguna.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         txtNamaPengguna.ForeColor = SystemColors.ScrollBar
-        txtNamaPengguna.Location = New Point(875, 47)
+        txtNamaPengguna.Location = New Point(472, 46)
         txtNamaPengguna.Name = "txtNamaPengguna"
         txtNamaPengguna.Size = New Size(207, 27)
         txtNamaPengguna.TabIndex = 8
@@ -146,7 +146,7 @@ Partial Class FormHalamanDepan
         LabelNamaLengkap.AutoSize = True
         LabelNamaLengkap.Font = New Font("Tahoma", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         LabelNamaLengkap.ForeColor = SystemColors.Window
-        LabelNamaLengkap.Location = New Point(1301, 46)
+        LabelNamaLengkap.Location = New Point(891, 46)
         LabelNamaLengkap.MinimumSize = New Size(120, 24)
         LabelNamaLengkap.Name = "LabelNamaLengkap"
         LabelNamaLengkap.Size = New Size(120, 24)
@@ -156,7 +156,7 @@ Partial Class FormHalamanDepan
         ' PictureBoxRole
         ' 
         PictureBoxRole.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        PictureBoxRole.Location = New Point(1224, 31)
+        PictureBoxRole.Location = New Point(814, 31)
         PictureBoxRole.Name = "PictureBoxRole"
         PictureBoxRole.Size = New Size(62, 62)
         PictureBoxRole.SizeMode = PictureBoxSizeMode.Zoom
@@ -166,9 +166,9 @@ Partial Class FormHalamanDepan
         ' btnLogin
         ' 
         btnLogin.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        btnLogin.Location = New Point(1103, 46)
+        btnLogin.Location = New Point(696, 46)
         btnLogin.Name = "btnLogin"
-        btnLogin.Size = New Size(94, 29)
+        btnLogin.Size = New Size(94, 27)
         btnLogin.TabIndex = 5
         btnLogin.Text = "Login"
         btnLogin.UseVisualStyleBackColor = True
@@ -178,7 +178,7 @@ Partial Class FormHalamanDepan
         LabelTanggalDanWaktu.AutoSize = True
         LabelTanggalDanWaktu.Font = New Font("Tahoma", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         LabelTanggalDanWaktu.ForeColor = SystemColors.Window
-        LabelTanggalDanWaktu.Location = New Point(272, 82)
+        LabelTanggalDanWaktu.Location = New Point(244, 82)
         LabelTanggalDanWaktu.Name = "LabelTanggalDanWaktu"
         LabelTanggalDanWaktu.Size = New Size(207, 24)
         LabelTanggalDanWaktu.TabIndex = 4
@@ -189,7 +189,7 @@ Partial Class FormHalamanDepan
         LabelNamaDanRole.AutoSize = True
         LabelNamaDanRole.Font = New Font("Tahoma", 10.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         LabelNamaDanRole.ForeColor = SystemColors.ScrollBar
-        LabelNamaDanRole.Location = New Point(272, 46)
+        LabelNamaDanRole.Location = New Point(251, 46)
         LabelNamaDanRole.Name = "LabelNamaDanRole"
         LabelNamaDanRole.Size = New Size(223, 21)
         LabelNamaDanRole.TabIndex = 3
@@ -230,7 +230,7 @@ Partial Class FormHalamanDepan
         PanelSidebar.Dock = DockStyle.Left
         PanelSidebar.Location = New Point(0, 0)
         PanelSidebar.Name = "PanelSidebar"
-        PanelSidebar.Size = New Size(247, 758)
+        PanelSidebar.Size = New Size(247, 436)
         PanelSidebar.TabIndex = 1
         ' 
         ' Panel5
@@ -401,7 +401,7 @@ Partial Class FormHalamanDepan
         PanelKonten.Dock = DockStyle.Fill
         PanelKonten.Location = New Point(247, 0)
         PanelKonten.Name = "PanelKonten"
-        PanelKonten.Size = New Size(1225, 758)
+        PanelKonten.Size = New Size(815, 436)
         PanelKonten.TabIndex = 2
         ' 
         ' PanelPintasanGridView
@@ -410,7 +410,6 @@ Partial Class FormHalamanDepan
         PanelPintasanGridView.Controls.Add(txtPintasanGridView)
         PanelPintasanGridView.Controls.Add(Label12)
         PanelPintasanGridView.Controls.Add(Label7)
-        PanelPintasanGridView.Dock = DockStyle.Top
         PanelPintasanGridView.Location = New Point(0, 195)
         PanelPintasanGridView.Name = "PanelPintasanGridView"
         PanelPintasanGridView.Size = New Size(1225, 59)
@@ -470,7 +469,7 @@ Partial Class FormHalamanDepan
         tlpInformasiStatistik.Name = "tlpInformasiStatistik"
         tlpInformasiStatistik.RowCount = 1
         tlpInformasiStatistik.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
-        tlpInformasiStatistik.Size = New Size(1225, 195)
+        tlpInformasiStatistik.Size = New Size(815, 195)
         tlpInformasiStatistik.TabIndex = 9
         ' 
         ' PanelInformasiAnggota
@@ -484,7 +483,7 @@ Partial Class FormHalamanDepan
         PanelInformasiAnggota.ForeColor = Color.Black
         PanelInformasiAnggota.Location = New Point(3, 3)
         PanelInformasiAnggota.Name = "PanelInformasiAnggota"
-        PanelInformasiAnggota.Size = New Size(402, 189)
+        PanelInformasiAnggota.Size = New Size(265, 189)
         PanelInformasiAnggota.TabIndex = 4
         ' 
         ' PictureBox7
@@ -533,9 +532,9 @@ Partial Class FormHalamanDepan
         PanelInformasiBukuDipinjam.Controls.Add(iconBukuDipinjam)
         PanelInformasiBukuDipinjam.Controls.Add(Label4)
         PanelInformasiBukuDipinjam.Dock = DockStyle.Fill
-        PanelInformasiBukuDipinjam.Location = New Point(819, 3)
+        PanelInformasiBukuDipinjam.Location = New Point(545, 3)
         PanelInformasiBukuDipinjam.Name = "PanelInformasiBukuDipinjam"
-        PanelInformasiBukuDipinjam.Size = New Size(403, 189)
+        PanelInformasiBukuDipinjam.Size = New Size(267, 189)
         PanelInformasiBukuDipinjam.TabIndex = 3
         ' 
         ' iconWaktuPanahAtas
@@ -574,9 +573,9 @@ Partial Class FormHalamanDepan
         PanelInformasiTotalBuku.Controls.Add(PictureBox3)
         PanelInformasiTotalBuku.Controls.Add(Label3)
         PanelInformasiTotalBuku.Dock = DockStyle.Fill
-        PanelInformasiTotalBuku.Location = New Point(411, 3)
+        PanelInformasiTotalBuku.Location = New Point(274, 3)
         PanelInformasiTotalBuku.Name = "PanelInformasiTotalBuku"
-        PanelInformasiTotalBuku.Size = New Size(402, 189)
+        PanelInformasiTotalBuku.Size = New Size(265, 189)
         PanelInformasiTotalBuku.TabIndex = 2
         ' 
         ' PictureBox3
@@ -605,7 +604,7 @@ Partial Class FormHalamanDepan
         DataGridView1.Location = New Point(247, 0)
         DataGridView1.Name = "DataGridView1"
         DataGridView1.RowHeadersWidth = 51
-        DataGridView1.Size = New Size(1225, 758)
+        DataGridView1.Size = New Size(815, 436)
         DataGridView1.TabIndex = 7
         ' 
         ' TimerJam
@@ -619,18 +618,18 @@ Partial Class FormHalamanDepan
         PanelBody.Dock = DockStyle.Fill
         PanelBody.Location = New Point(0, 125)
         PanelBody.Name = "PanelBody"
-        PanelBody.Size = New Size(1472, 758)
+        PanelBody.Size = New Size(1062, 436)
         PanelBody.TabIndex = 8
         ' 
         ' FormHalamanDepan
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1472, 883)
+        ClientSize = New Size(1062, 561)
         Controls.Add(PanelBody)
         Controls.Add(PanelHeader)
         MaximumSize = New Size(1920, 1080)
-        MinimumSize = New Size(1490, 930)
+        MinimumSize = New Size(1080, 608)
         Name = "FormHalamanDepan"
         Text = "Halaman Depan"
         WindowState = FormWindowState.Maximized
