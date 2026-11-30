@@ -72,6 +72,9 @@ Partial Class FormHalamanDepan
         DataGridView1 = New DataGridView()
         TimerJam = New Timer(components)
         PanelBody = New Panel()
+        dropdownUser = New ContextMenuStrip(components)
+        TambahUserToolStripMenuItem = New ToolStripMenuItem()
+        LogoutToolStripMenuItem = New ToolStripMenuItem()
         PanelHeader.SuspendLayout()
         CType(PictureBoxRole, ComponentModel.ISupportInitialize).BeginInit()
         CType(PictureBox2, ComponentModel.ISupportInitialize).BeginInit()
@@ -100,6 +103,7 @@ Partial Class FormHalamanDepan
         CType(PictureBox3, ComponentModel.ISupportInitialize).BeginInit()
         CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
         PanelBody.SuspendLayout()
+        dropdownUser.SuspendLayout()
         SuspendLayout()
         ' 
         ' PanelHeader
@@ -124,7 +128,7 @@ Partial Class FormHalamanDepan
         ' 
         txtKataSandi.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         txtKataSandi.ForeColor = SystemColors.ScrollBar
-        txtKataSandi.Location = New Point(247, 46)
+        txtKataSandi.Location = New Point(473, 46)
         txtKataSandi.Name = "txtKataSandi"
         txtKataSandi.Size = New Size(207, 27)
         txtKataSandi.TabIndex = 8
@@ -134,7 +138,7 @@ Partial Class FormHalamanDepan
         ' 
         txtNamaPengguna.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         txtNamaPengguna.ForeColor = SystemColors.ScrollBar
-        txtNamaPengguna.Location = New Point(472, 46)
+        txtNamaPengguna.Location = New Point(248, 46)
         txtNamaPengguna.Name = "txtNamaPengguna"
         txtNamaPengguna.Size = New Size(207, 27)
         txtNamaPengguna.TabIndex = 8
@@ -146,7 +150,7 @@ Partial Class FormHalamanDepan
         LabelNamaLengkap.AutoSize = True
         LabelNamaLengkap.Font = New Font("Tahoma", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         LabelNamaLengkap.ForeColor = SystemColors.Window
-        LabelNamaLengkap.Location = New Point(891, 46)
+        LabelNamaLengkap.Location = New Point(879, 46)
         LabelNamaLengkap.MinimumSize = New Size(120, 24)
         LabelNamaLengkap.Name = "LabelNamaLengkap"
         LabelNamaLengkap.Size = New Size(120, 24)
@@ -156,6 +160,7 @@ Partial Class FormHalamanDepan
         ' PictureBoxRole
         ' 
         PictureBoxRole.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        PictureBoxRole.Cursor = Cursors.Hand
         PictureBoxRole.Location = New Point(814, 31)
         PictureBoxRole.Name = "PictureBoxRole"
         PictureBoxRole.Size = New Size(62, 62)
@@ -166,6 +171,7 @@ Partial Class FormHalamanDepan
         ' btnLogin
         ' 
         btnLogin.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        btnLogin.Cursor = Cursors.Hand
         btnLogin.Location = New Point(696, 46)
         btnLogin.Name = "btnLogin"
         btnLogin.Size = New Size(94, 27)
@@ -418,6 +424,7 @@ Partial Class FormHalamanDepan
         ' Button2
         ' 
         Button2.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        Button2.Cursor = Cursors.Hand
         Button2.Location = New Point(698, 18)
         Button2.Name = "Button2"
         Button2.Size = New Size(99, 27)
@@ -439,6 +446,7 @@ Partial Class FormHalamanDepan
         ' 
         Label12.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         Label12.AutoSize = True
+        Label12.Cursor = Cursors.Hand
         Label12.Location = New Point(160, 21)
         Label12.Name = "Label12"
         Label12.Size = New Size(118, 20)
@@ -449,6 +457,7 @@ Partial Class FormHalamanDepan
         ' 
         Label7.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         Label7.AutoSize = True
+        Label7.Cursor = Cursors.Hand
         Label7.Location = New Point(4, 21)
         Label7.Name = "Label7"
         Label7.Size = New Size(135, 20)
@@ -621,6 +630,25 @@ Partial Class FormHalamanDepan
         PanelBody.Size = New Size(1062, 436)
         PanelBody.TabIndex = 8
         ' 
+        ' dropdownUser
+        ' 
+        dropdownUser.ImageScalingSize = New Size(20, 20)
+        dropdownUser.Items.AddRange(New ToolStripItem() {TambahUserToolStripMenuItem, LogoutToolStripMenuItem})
+        dropdownUser.Name = "ContextMenuStrip1"
+        dropdownUser.Size = New Size(164, 52)
+        ' 
+        ' TambahUserToolStripMenuItem
+        ' 
+        TambahUserToolStripMenuItem.Name = "TambahUserToolStripMenuItem"
+        TambahUserToolStripMenuItem.Size = New Size(163, 24)
+        TambahUserToolStripMenuItem.Text = "Tambah User"
+        ' 
+        ' LogoutToolStripMenuItem
+        ' 
+        LogoutToolStripMenuItem.Name = "LogoutToolStripMenuItem"
+        LogoutToolStripMenuItem.Size = New Size(163, 24)
+        LogoutToolStripMenuItem.Text = "Logout"
+        ' 
         ' FormHalamanDepan
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
@@ -671,6 +699,7 @@ Partial Class FormHalamanDepan
         CType(PictureBox3, ComponentModel.ISupportInitialize).EndInit()
         CType(DataGridView1, ComponentModel.ISupportInitialize).EndInit()
         PanelBody.ResumeLayout(False)
+        dropdownUser.ResumeLayout(False)
         ResumeLayout(False)
     End Sub
     Friend WithEvents PanelHeader As Panel
@@ -721,4 +750,7 @@ Partial Class FormHalamanDepan
     Friend WithEvents Panel5 As Panel
     Friend WithEvents PictureBox10 As PictureBox
     Friend WithEvents Panel4 As Panel
+    Friend WithEvents dropdownUser As ContextMenuStrip
+    Friend WithEvents TambahUserToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents LogoutToolStripMenuItem As ToolStripMenuItem
 End Class

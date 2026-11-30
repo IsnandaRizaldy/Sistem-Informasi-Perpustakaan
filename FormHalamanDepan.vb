@@ -241,4 +241,9 @@ Public Class FormHalamanDepan
 
     End Sub
 
+    Private Sub PictureBoxRole_Click(sender As Object, e As EventArgs) Handles PictureBoxRole.Click
+
+        dropdownUser.Show(PictureBoxRole, New Point(0, PictureBoxRole.Height))
+
+    End Sub
 End Class
