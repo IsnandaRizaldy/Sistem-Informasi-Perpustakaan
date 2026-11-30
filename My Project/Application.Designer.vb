@@ -33,7 +33,7 @@ Namespace My
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _
         Protected Overrides Sub OnCreateMainForm()
-            Me.MainForm = Global.ProjekPerpustakaanKampus.FormHalamanDepan
+            Me.MainForm = Global.ProjekPerpustakaanKampus.FormCreateAccount
         End Sub
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _
