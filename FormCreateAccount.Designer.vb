@@ -26,30 +26,30 @@ Partial Class FormCreateAccount
         Label2 = New Label()
         Label3 = New Label()
         Label4 = New Label()
-        Label5 = New Label()
         Label6 = New Label()
         Label7 = New Label()
         Label8 = New Label()
-        TextBox1 = New TextBox()
-        TextBox2 = New TextBox()
-        TextBox3 = New TextBox()
-        ComboBox1 = New ComboBox()
-        TextBox4 = New TextBox()
-        Label9 = New Label()
-        ComboBox2 = New ComboBox()
+        tbNama = New TextBox()
+        tbNamaAkun = New TextBox()
+        cbPeran = New ComboBox()
+        tbKataSandi = New TextBox()
         DataGridView1 = New DataGridView()
+        colId = New DataGridViewTextBoxColumn()
         namaLengkap = New DataGridViewTextBoxColumn()
         username = New DataGridViewTextBoxColumn()
         password = New DataGridViewTextBoxColumn()
         role = New DataGridViewTextBoxColumn()
-        status = New DataGridViewTextBoxColumn()
-        Edit = New DataGridViewButtonColumn()
-        hapus = New DataGridViewButtonColumn()
-        TextBox5 = New TextBox()
+        colStatus = New DataGridViewTextBoxColumn()
+        colEdit = New DataGridViewButtonColumn()
+        colReset = New DataGridViewButtonColumn()
+        colAksiStatus = New DataGridViewButtonColumn()
+        tbCari = New TextBox()
         Label10 = New Label()
-        Button1 = New Button()
+        BtnSimpan = New Button()
         Panel1 = New Panel()
         FlowLayoutPanel1 = New FlowLayoutPanel()
+        btnPerubahan = New Button()
+        btnBatal = New Button()
         Panel2 = New Panel()
         CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
         Panel1.SuspendLayout()
@@ -102,23 +102,12 @@ Partial Class FormCreateAccount
         Label4.TabIndex = 3
         Label4.Text = "Nama Lengkap"
         ' 
-        ' Label5
-        ' 
-        Label5.AutoSize = True
-        Label5.BackColor = Color.Transparent
-        Label5.Font = New Font("Century Schoolbook", 12F)
-        Label5.Location = New Point(8, 98)
-        Label5.Name = "Label5"
-        Label5.Size = New Size(65, 23)
-        Label5.TabIndex = 4
-        Label5.Text = "Email"
-        ' 
         ' Label6
         ' 
         Label6.AutoSize = True
         Label6.BackColor = Color.Transparent
         Label6.Font = New Font("Century Schoolbook", 12F)
-        Label6.Location = New Point(232, 101)
+        Label6.Location = New Point(8, 99)
         Label6.Name = "Label6"
         Label6.Size = New Size(115, 23)
         Label6.TabIndex = 5
@@ -146,135 +135,153 @@ Partial Class FormCreateAccount
         Label8.TabIndex = 7
         Label8.Text = "Peran"
         ' 
-        ' TextBox1
+        ' tbNama
         ' 
-        TextBox1.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        TextBox1.Location = New Point(8, 49)
-        TextBox1.Name = "TextBox1"
-        TextBox1.Size = New Size(200, 27)
-        TextBox1.TabIndex = 8
+        tbNama.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+        tbNama.Location = New Point(8, 49)
+        tbNama.Name = "tbNama"
+        tbNama.Size = New Size(200, 27)
+        tbNama.TabIndex = 8
         ' 
-        ' TextBox2
+        ' tbNamaAkun
         ' 
-        TextBox2.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        TextBox2.Location = New Point(232, 49)
-        TextBox2.Name = "TextBox2"
-        TextBox2.Size = New Size(200, 27)
-        TextBox2.TabIndex = 9
+        tbNamaAkun.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+        tbNamaAkun.Location = New Point(232, 49)
+        tbNamaAkun.Name = "tbNamaAkun"
+        tbNamaAkun.Size = New Size(200, 27)
+        tbNamaAkun.TabIndex = 9
         ' 
-        ' TextBox3
+        ' cbPeran
         ' 
-        TextBox3.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        TextBox3.Location = New Point(8, 125)
-        TextBox3.Name = "TextBox3"
-        TextBox3.Size = New Size(200, 27)
-        TextBox3.TabIndex = 10
+        cbPeran.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+        cbPeran.DropDownStyle = ComboBoxStyle.DropDownList
+        cbPeran.FormattingEnabled = True
+        cbPeran.Items.AddRange(New Object() {"petugas", "admin"})
+        cbPeran.Location = New Point(452, 49)
+        cbPeran.Name = "cbPeran"
+        cbPeran.Size = New Size(151, 28)
+        cbPeran.TabIndex = 11
         ' 
-        ' ComboBox1
+        ' tbKataSandi
         ' 
-        ComboBox1.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        ComboBox1.FormattingEnabled = True
-        ComboBox1.Location = New Point(452, 49)
-        ComboBox1.Name = "ComboBox1"
-        ComboBox1.Size = New Size(151, 28)
-        ComboBox1.TabIndex = 11
-        ' 
-        ' TextBox4
-        ' 
-        TextBox4.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        TextBox4.Location = New Point(232, 125)
-        TextBox4.Name = "TextBox4"
-        TextBox4.Size = New Size(445, 27)
-        TextBox4.TabIndex = 12
-        ' 
-        ' Label9
-        ' 
-        Label9.AutoSize = True
-        Label9.BackColor = Color.Transparent
-        Label9.Font = New Font("Century Schoolbook", 12F)
-        Label9.Location = New Point(622, 23)
-        Label9.Name = "Label9"
-        Label9.Size = New Size(71, 23)
-        Label9.TabIndex = 13
-        Label9.Text = "Status"
-        ' 
-        ' ComboBox2
-        ' 
-        ComboBox2.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-        ComboBox2.FormattingEnabled = True
-        ComboBox2.Location = New Point(622, 49)
-        ComboBox2.Name = "ComboBox2"
-        ComboBox2.Size = New Size(151, 28)
-        ComboBox2.TabIndex = 14
+        tbKataSandi.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+        tbKataSandi.Location = New Point(8, 123)
+        tbKataSandi.Name = "tbKataSandi"
+        tbKataSandi.Size = New Size(445, 27)
+        tbKataSandi.TabIndex = 12
+        tbKataSandi.UseSystemPasswordChar = True
         ' 
         ' DataGridView1
         ' 
+        DataGridView1.AllowUserToAddRows = False
+        DataGridView1.AllowUserToDeleteRows = False
+        DataGridView1.AllowUserToResizeColumns = False
+        DataGridView1.AllowUserToResizeRows = False
         DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridView1.Columns.AddRange(New DataGridViewColumn() {namaLengkap, username, password, role, status, Edit, hapus})
+        DataGridView1.BackgroundColor = Color.White
+        DataGridView1.ColumnHeadersHeight = 29
+        DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        DataGridView1.Columns.AddRange(New DataGridViewColumn() {colId, namaLengkap, username, password, role, colStatus, colEdit, colReset, colAksiStatus})
         DataGridView1.Dock = DockStyle.Fill
         DataGridView1.Location = New Point(0, 0)
         DataGridView1.Name = "DataGridView1"
+        DataGridView1.ReadOnly = True
         DataGridView1.RowHeadersVisible = False
         DataGridView1.RowHeadersWidth = 51
-        DataGridView1.Size = New Size(1246, 321)
+        DataGridView1.Size = New Size(933, 321)
         DataGridView1.TabIndex = 15
+        ' 
+        ' colId
+        ' 
+        colId.DataPropertyName = "id_user"
+        colId.HeaderText = "id"
+        colId.MinimumWidth = 6
+        colId.Name = "colId"
+        colId.ReadOnly = True
+        colId.Visible = False
         ' 
         ' namaLengkap
         ' 
-        namaLengkap.FillWeight = 99.20635F
+        namaLengkap.DataPropertyName = "nama_lengkap"
+        namaLengkap.FillWeight = 75.0254F
         namaLengkap.HeaderText = "Nama Lengkap"
         namaLengkap.MinimumWidth = 6
         namaLengkap.Name = "namaLengkap"
+        namaLengkap.ReadOnly = True
         ' 
         ' username
         ' 
-        username.FillWeight = 99.5392761F
+        username.DataPropertyName = "username"
+        username.FillWeight = 75.27717F
         username.HeaderText = "Nama Akun"
         username.MinimumWidth = 6
         username.Name = "username"
+        username.ReadOnly = True
         ' 
         ' password
         ' 
+        password.DataPropertyName = "password_hash"
         password.FillWeight = 99.8250656F
         password.HeaderText = "Password"
         password.MinimumWidth = 6
         password.Name = "password"
+        password.ReadOnly = True
+        password.Visible = False
         ' 
         ' role
         ' 
-        role.FillWeight = 100.070335F
+        role.DataPropertyName = "role"
+        role.FillWeight = 75.67879F
         role.HeaderText = "Peran"
         role.MinimumWidth = 6
         role.Name = "role"
+        role.ReadOnly = True
         ' 
-        ' status
+        ' colStatus
         ' 
-        status.FillWeight = 100.280853F
-        status.HeaderText = "Status"
-        status.MinimumWidth = 6
-        status.Name = "status"
+        colStatus.DataPropertyName = "status"
+        colStatus.FillWeight = 75.838F
+        colStatus.HeaderText = "Status"
+        colStatus.MinimumWidth = 6
+        colStatus.Name = "colStatus"
+        colStatus.ReadOnly = True
         ' 
-        ' Edit
+        ' colEdit
         ' 
-        Edit.FillWeight = 100.461494F
-        Edit.HeaderText = "Edit"
-        Edit.MinimumWidth = 6
-        Edit.Name = "Edit"
+        colEdit.FillWeight = 75F
+        colEdit.HeaderText = "Aksi"
+        colEdit.MinimumWidth = 50
+        colEdit.Name = "colEdit"
+        colEdit.ReadOnly = True
+        colEdit.Text = "Edit"
+        colEdit.UseColumnTextForButtonValue = True
         ' 
-        ' hapus
+        ' colReset
         ' 
-        hapus.FillWeight = 100.616562F
-        hapus.HeaderText = "Hapus"
-        hapus.MinimumWidth = 6
-        hapus.Name = "hapus"
+        colReset.FillWeight = 75F
+        colReset.HeaderText = "Aksi"
+        colReset.MinimumWidth = 50
+        colReset.Name = "colReset"
+        colReset.ReadOnly = True
+        colReset.Text = "Reset Sandi"
+        colReset.UseColumnTextForButtonValue = True
         ' 
-        ' TextBox5
+        ' colAksiStatus
         ' 
-        TextBox5.Location = New Point(12, 435)
-        TextBox5.Name = "TextBox5"
-        TextBox5.Size = New Size(445, 27)
-        TextBox5.TabIndex = 17
+        colAksiStatus.HeaderText = "Aksi"
+        colAksiStatus.MinimumWidth = 6
+        colAksiStatus.Name = "colAksiStatus"
+        colAksiStatus.ReadOnly = True
+        colAksiStatus.Resizable = DataGridViewTriState.True
+        colAksiStatus.SortMode = DataGridViewColumnSortMode.Automatic
+        colAksiStatus.Text = "Nonaktifkan"
+        ' 
+        ' tbCari
+        ' 
+        tbCari.Location = New Point(12, 435)
+        tbCari.Name = "tbCari"
+        tbCari.Size = New Size(445, 27)
+        tbCari.TabIndex = 17
         ' 
         ' Label10
         ' 
@@ -287,28 +294,28 @@ Partial Class FormCreateAccount
         Label10.TabIndex = 16
         Label10.Text = "Cari"
         ' 
-        ' Button1
+        ' BtnSimpan
         ' 
-        Button1.Location = New Point(3, 3)
-        Button1.Name = "Button1"
-        Button1.Size = New Size(120, 53)
-        Button1.TabIndex = 18
-        Button1.Text = "Simpan"
-        Button1.UseVisualStyleBackColor = True
+        BtnSimpan.BackColor = Color.Blue
+        BtnSimpan.Cursor = Cursors.Hand
+        BtnSimpan.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        BtnSimpan.ForeColor = SystemColors.ButtonHighlight
+        BtnSimpan.Location = New Point(3, 3)
+        BtnSimpan.Name = "BtnSimpan"
+        BtnSimpan.Size = New Size(184, 53)
+        BtnSimpan.TabIndex = 18
+        BtnSimpan.Text = "Tambah Petugas"
+        BtnSimpan.UseVisualStyleBackColor = False
         ' 
         ' Panel1
         ' 
-        Panel1.Controls.Add(ComboBox2)
-        Panel1.Controls.Add(Label9)
-        Panel1.Controls.Add(TextBox4)
-        Panel1.Controls.Add(ComboBox1)
-        Panel1.Controls.Add(TextBox3)
-        Panel1.Controls.Add(TextBox2)
-        Panel1.Controls.Add(TextBox1)
+        Panel1.Controls.Add(tbKataSandi)
+        Panel1.Controls.Add(cbPeran)
+        Panel1.Controls.Add(tbNamaAkun)
+        Panel1.Controls.Add(tbNama)
         Panel1.Controls.Add(Label8)
         Panel1.Controls.Add(Label7)
         Panel1.Controls.Add(Label6)
-        Panel1.Controls.Add(Label5)
         Panel1.Controls.Add(Label4)
         Panel1.Location = New Point(12, 138)
         Panel1.Name = "Panel1"
@@ -317,18 +324,44 @@ Partial Class FormCreateAccount
         ' 
         ' FlowLayoutPanel1
         ' 
-        FlowLayoutPanel1.Controls.Add(Button1)
+        FlowLayoutPanel1.Controls.Add(BtnSimpan)
+        FlowLayoutPanel1.Controls.Add(btnPerubahan)
+        FlowLayoutPanel1.Controls.Add(btnBatal)
         FlowLayoutPanel1.Location = New Point(12, 318)
         FlowLayoutPanel1.Name = "FlowLayoutPanel1"
         FlowLayoutPanel1.Size = New Size(791, 58)
         FlowLayoutPanel1.TabIndex = 20
         ' 
+        ' btnPerubahan
+        ' 
+        btnPerubahan.BackColor = Color.Blue
+        btnPerubahan.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnPerubahan.ForeColor = SystemColors.ButtonHighlight
+        btnPerubahan.Location = New Point(193, 3)
+        btnPerubahan.Name = "btnPerubahan"
+        btnPerubahan.Size = New Size(235, 53)
+        btnPerubahan.TabIndex = 19
+        btnPerubahan.Text = "Simpan Perubahan"
+        btnPerubahan.UseVisualStyleBackColor = False
+        btnPerubahan.Visible = False
+        ' 
+        ' btnBatal
+        ' 
+        btnBatal.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnBatal.Location = New Point(434, 3)
+        btnBatal.Name = "btnBatal"
+        btnBatal.Size = New Size(145, 53)
+        btnBatal.TabIndex = 20
+        btnBatal.Text = "Batal"
+        btnBatal.UseVisualStyleBackColor = True
+        btnBatal.Visible = False
+        ' 
         ' Panel2
         ' 
         Panel2.Controls.Add(DataGridView1)
-        Panel2.Location = New Point(4, 467)
+        Panel2.Location = New Point(12, 468)
         Panel2.Name = "Panel2"
-        Panel2.Size = New Size(1246, 321)
+        Panel2.Size = New Size(933, 321)
         Panel2.TabIndex = 21
         ' 
         ' FormCreateAccount
@@ -341,7 +374,7 @@ Partial Class FormCreateAccount
         Controls.Add(Panel2)
         Controls.Add(FlowLayoutPanel1)
         Controls.Add(Panel1)
-        Controls.Add(TextBox5)
+        Controls.Add(tbCari)
         Controls.Add(Label10)
         Controls.Add(Label3)
         Controls.Add(Label2)
@@ -363,29 +396,29 @@ Partial Class FormCreateAccount
     Friend WithEvents Label2 As Label
     Friend WithEvents Label3 As Label
     Friend WithEvents Label4 As Label
-    Friend WithEvents Label5 As Label
     Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
     Friend WithEvents Label8 As Label
-    Friend WithEvents TextBox1 As TextBox
-    Friend WithEvents TextBox2 As TextBox
-    Friend WithEvents TextBox3 As TextBox
-    Friend WithEvents ComboBox1 As ComboBox
-    Friend WithEvents TextBox4 As TextBox
-    Friend WithEvents Label9 As Label
-    Friend WithEvents ComboBox2 As ComboBox
+    Friend WithEvents tbNama As TextBox
+    Friend WithEvents tbNamaAkun As TextBox
+    Friend WithEvents cbPeran As ComboBox
+    Friend WithEvents tbKataSandi As TextBox
     Friend WithEvents DataGridView1 As DataGridView
+    Friend WithEvents tbCari As TextBox
+    Friend WithEvents Label10 As Label
+    Friend WithEvents BtnSimpan As Button
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents FlowLayoutPanel1 As FlowLayoutPanel
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents btnPerubahan As Button
+    Friend WithEvents btnBatal As Button
+    Friend WithEvents colId As DataGridViewTextBoxColumn
     Friend WithEvents namaLengkap As DataGridViewTextBoxColumn
     Friend WithEvents username As DataGridViewTextBoxColumn
     Friend WithEvents password As DataGridViewTextBoxColumn
     Friend WithEvents role As DataGridViewTextBoxColumn
-    Friend WithEvents status As DataGridViewTextBoxColumn
-    Friend WithEvents Edit As DataGridViewButtonColumn
-    Friend WithEvents hapus As DataGridViewButtonColumn
-    Friend WithEvents TextBox5 As TextBox
-    Friend WithEvents Label10 As Label
-    Friend WithEvents Button1 As Button
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents FlowLayoutPanel1 As FlowLayoutPanel
-    Friend WithEvents Panel2 As Panel
+    Friend WithEvents colStatus As DataGridViewTextBoxColumn
+    Friend WithEvents colEdit As DataGridViewButtonColumn
+    Friend WithEvents colReset As DataGridViewButtonColumn
+    Friend WithEvents colAksiStatus As DataGridViewButtonColumn
 End Class
