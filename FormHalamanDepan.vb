@@ -157,11 +157,7 @@ Public Class FormHalamanDepan
 
                         End If
 
-                        'ModulGlobal.userLogin = username
-
                         ' 7. Menentukan dashboard berdasarkan role
-                        'Dim dashboard As Form = Nothing
-
                         'Tergantung Rolenya, akan berbeda beberapa tampilan di beranda
                         Select Case role.ToLower()
 
@@ -169,8 +165,6 @@ Public Class FormHalamanDepan
 
                                 LabelNamaDanRole.Visible = True
                                 LabelNamaDanRole.Text = "Selamat Datang " & role.ToUpper() & " " & nama & "!"
-
-                                'LabelTanggalDanWaktu.Text = DateAndTime
 
                                 PictureBoxRole.Visible = True
                                 PictureBoxRole.Image = My.Resources.Logo_Admin_Putih
@@ -198,16 +192,6 @@ Public Class FormHalamanDepan
                                 btnLogin.Visible = False
 
                         End Select
-
-
-                        'If role = "admin" Then
-                        'dashboard = New FormAdmin()
-                        'ElseIf role = "petugas" Then
-                        'dashboard = New FormAdmin()
-                        'Else
-                        'MessageBox.Show("Role akun tidak dikenali!")
-                        'Return
-                        'End If
 
                         MessageBox.Show(
                         "Login Berhasil",
