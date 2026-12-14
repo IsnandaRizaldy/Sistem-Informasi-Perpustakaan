@@ -86,27 +86,31 @@ Public Class FormHalamanDepan
 
         ' 2. Preventif kalau inputnya kosong
         If username = "" OrElse username = "Nama Pengguna" OrElse
-           password = "" OrElse password = "Kata Sandi" Then
+       password = "" OrElse password = "Kata Sandi" Then
             MessageBox.Show(
-                "Username dan password tidak boleh kosong!",
-                "Peringatan",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning
-            )
+            "Username dan password tidak boleh kosong!",
+            "Peringatan",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Warning
+        )
+            If username = "" OrElse username = "Nama Pengguna" Then
+                txtNamaPengguna.Focus()
+            Else
+                txtKataSandi.Focus()
+            End If
             Return
         End If
 
         Try
             Using conn As MySqlConnection = GetConnection()
-
                 conn.Open()
 
-                ' 3. Mencari akun berdasarkan username (tambahkan id_user & username)
+                ' 3. Mencari akun berdasarkan username
                 Dim sql As String =
-                    "SELECT id_user, username, nama_lengkap, role, password_hash " &
-                    "FROM users " &
-                    "WHERE username = @username " &
-                    "AND status = 'aktif' LIMIT 1"
+                "SELECT id_user, username, nama_lengkap, role, password_hash " &
+                "FROM users " &
+                "WHERE username = @username " &
+                "AND status = 'aktif' LIMIT 1"
 
                 Dim idUser As Integer = 0
                 Dim usernameDb As String = ""
@@ -115,66 +119,38 @@ Public Class FormHalamanDepan
                 Dim passwordDatabase As String = ""
 
                 Using cmd As New MySqlCommand(sql, conn)
-
-                    cmd.Parameters.Add(
-                        "@username", MySqlDbType.VarChar, 50
-                    ).Value = username
+                    cmd.Parameters.Add("@username", MySqlDbType.VarChar, 50).Value = username
 
                     Using reader As MySqlDataReader = cmd.ExecuteReader()
-
                         ' 4. Memeriksa apakah akun ditemukan
                         If Not reader.Read() Then
                             MessageBox.Show(
-                                "Username tidak ditemukan atau akun tidak aktif!",
-                                "Login Gagal",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Warning
-                            )
+                            "Username tidak ditemukan atau akun tidak aktif!",
+                            "Login Gagal",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning
+                        )
                             txtNamaPengguna.Focus()
                             Return
                         End If
 
                         ' 5. Mengambil data akun dari database
-                        Dim nama As String = reader("nama_lengkap").ToString()
-                        Dim role As String = reader("role").ToString()
-                        Dim passwordDatabase As String =
-                        reader("password_hash").ToString()
-
-                        ' 6. Membandingkan password
-                        If password <> passwordDatabase Then
-
-                            MessageBox.Show(
-                            "Password salah!",
-                            "Login Gagal",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Warning
-                        )
-                            txtKataSandi.Clear()
-                            txtKataSandi.Focus()
-                            Return
-
-                        End If
-
-                        ' 7. Menentukan dashboard berdasarkan role
-                        'Tergantung Rolenya, akan berbeda beberapa tampilan di beranda
-                        Select Case role.ToLower()
                         idUser = Convert.ToInt32(reader("id_user"))
                         usernameDb = reader("username").ToString()
                         nama = reader("nama_lengkap").ToString()
                         role = reader("role").ToString()
                         passwordDatabase = reader("password_hash").ToString()
-
                     End Using
                 End Using
 
                 ' 6. Membandingkan password (BCrypt + fallback plaintext)
                 If Not VerifikasiPassword(password, passwordDatabase) Then
                     MessageBox.Show(
-                        "Password salah!",
-                        "Login Gagal",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning
-                    )
+                    "Password salah!",
+                    "Login Gagal",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                )
                     txtKataSandi.Clear()
                     txtKataSandi.Focus()
                     Return
@@ -186,7 +162,7 @@ Public Class FormHalamanDepan
                     Using connUpd As MySqlConnection = GetConnection()
                         connUpd.Open()
                         Using cmdUpd As New MySqlCommand(
-                            "UPDATE users SET password_hash = @hash WHERE id_user = @id", connUpd)
+                        "UPDATE users SET password_hash = @hash WHERE id_user = @id", connUpd)
                             cmdUpd.Parameters.AddWithValue("@hash", hashBaru)
                             cmdUpd.Parameters.AddWithValue("@id", idUser)
                             cmdUpd.ExecuteNonQuery()
@@ -194,19 +170,16 @@ Public Class FormHalamanDepan
                     End Using
                 End If
 
-                                PictureBoxRole.Visible = True
-                                PictureBoxRole.Image = My.Resources.Logo_Admin_Putih
                 ' 6c. Simpan data user yang login ke ModulGlobal
                 ModulGlobal.userId = idUser
                 ModulGlobal.userLogin = usernameDb
                 ModulGlobal.namaUser = nama
                 ModulGlobal.roleUser = role
 
-                ' 7. Menentukan dashboard berdasarkan role
+                ' 7. Menentukan tampilan dashboard berdasarkan role
                 Select Case role.ToLower()
 
                     Case "admin"
-
                         LabelNamaDanRole.Visible = True
                         LabelNamaDanRole.Text = "Selamat Datang " & role.ToUpper() & " " & nama & "!"
 
@@ -216,12 +189,7 @@ Public Class FormHalamanDepan
                         LabelNamaLengkap.Visible = True
                         LabelNamaLengkap.Text = nama
 
-                        txtNamaPengguna.Visible = False
-                        txtKataSandi.Visible = False
-                        btnLogin.Visible = False
-
                     Case "petugas"
-
                         LabelNamaDanRole.Visible = True
                         LabelNamaDanRole.Text = "Selamat Datang " & role.ToUpper() & " " & nama & "!"
 
@@ -231,39 +199,37 @@ Public Class FormHalamanDepan
                         LabelNamaLengkap.Visible = True
                         LabelNamaLengkap.Text = nama
 
-                        txtNamaPengguna.Visible = False
-                        txtKataSandi.Visible = False
-                        btnLogin.Visible = False
-
                     Case Else
                         MessageBox.Show(
-                            "Role akun tidak dikenali!",
-                            "Login Gagal",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Warning
-                        )
+                        "Role akun tidak dikenali!",
+                        "Login Gagal",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    )
                         Return
 
                 End Select
 
+                txtNamaPengguna.Visible = False
+                txtKataSandi.Visible = False
+                btnLogin.Visible = False
+
                 MessageBox.Show(
-                    "Login Berhasil",
-                    "Informasi",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                )
+                "Login Berhasil",
+                "Informasi",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            )
 
             End Using
 
         Catch ex As MySqlException
-
             MessageBox.Show(
-                "Gagal mengakses database: " & ex.Message,
-                "Kesalahan Database",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
-            )
-
+            "Gagal mengakses database: " & ex.Message,
+            "Kesalahan Database",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error
+        )
         End Try
 
     End Sub
