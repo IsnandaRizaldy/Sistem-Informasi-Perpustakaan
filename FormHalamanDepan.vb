@@ -11,6 +11,15 @@ Public Class FormHalamanDepan
         PictureBoxRole.Visible = False
         LabelNamaLengkap.Visible = False
 
+        txtNamaPengguna.Visible = True
+        txtNamaPengguna.Clear()
+        txtNamaPengguna_Leave(sender, e)
+        txtKataSandi.Visible = True
+        txtKataSandi.Clear()
+        txtKataSandi_Leave(sender, e)
+        btnLogin.Visible = True
+
+
     End Sub
 
     Private Sub TimerJam_Tick(sender As Object, e As EventArgs) Handles TimerJam.Tick
@@ -83,6 +92,11 @@ Public Class FormHalamanDepan
             MessageBoxButtons.OK,
             MessageBoxIcon.Warning
         )
+            If username = "Nama Pengguna" Then
+                txtNamaPengguna.Focus()
+            Else
+                txtKataSandi.Focus()
+            End If
             Return
         End If
 
@@ -244,6 +258,19 @@ Public Class FormHalamanDepan
     Private Sub PictureBoxRole_Click(sender As Object, e As EventArgs) Handles PictureBoxRole.Click
 
         dropdownUser.Show(PictureBoxRole, New Point(0, PictureBoxRole.Height))
+
+    End Sub
+
+    Private Sub TambahUserToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles TambahUserToolStripMenuItem.Click
+
+        Me.Hide()
+        FormCreateAccount.Show()
+
+    End Sub
+
+    Private Sub LogoutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles LogoutToolStripMenuItem.Click
+
+        FormHalamanDepan_Load(sender, e)
 
     End Sub
 End Class
