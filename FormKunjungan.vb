@@ -284,7 +284,7 @@ Public Class FormKunjungan
                     cmd.Parameters.AddWithValue("@instansi", asalInstansi)
                     cmd.Parameters.AddWithValue("@tujuan", tujuan)
                     cmd.Parameters.AddWithValue("@ket", keterangan)
-                    cmd.Parameters.AddWithValue("@user", 2) ' sementara id_user = 2 (petugasNanda)
+                    cmd.Parameters.AddWithValue("@user", ModulGlobal.userId) ' sementara id_user = 2 (petugasNanda)
 
                     cmd.ExecuteNonQuery()
                 End Using
