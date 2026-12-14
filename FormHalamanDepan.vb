@@ -135,6 +135,29 @@ Public Class FormHalamanDepan
                         End If
 
                         ' 5. Mengambil data akun dari database
+                        Dim nama As String = reader("nama_lengkap").ToString()
+                        Dim role As String = reader("role").ToString()
+                        Dim passwordDatabase As String =
+                        reader("password_hash").ToString()
+
+                        ' 6. Membandingkan password
+                        If password <> passwordDatabase Then
+
+                            MessageBox.Show(
+                            "Password salah!",
+                            "Login Gagal",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning
+                        )
+                            txtKataSandi.Clear()
+                            txtKataSandi.Focus()
+                            Return
+
+                        End If
+
+                        ' 7. Menentukan dashboard berdasarkan role
+                        'Tergantung Rolenya, akan berbeda beberapa tampilan di beranda
+                        Select Case role.ToLower()
                         idUser = Convert.ToInt32(reader("id_user"))
                         usernameDb = reader("username").ToString()
                         nama = reader("nama_lengkap").ToString()
@@ -171,6 +194,8 @@ Public Class FormHalamanDepan
                     End Using
                 End If
 
+                                PictureBoxRole.Visible = True
+                                PictureBoxRole.Image = My.Resources.Logo_Admin_Putih
                 ' 6c. Simpan data user yang login ke ModulGlobal
                 ModulGlobal.userId = idUser
                 ModulGlobal.userLogin = usernameDb
