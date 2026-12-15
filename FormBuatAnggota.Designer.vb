@@ -29,8 +29,8 @@ Partial Class FormBuatAnggota
         ComboBox1 = New ComboBox()
         Label6 = New Label()
         GroupBox1 = New GroupBox()
-        RadioButton2 = New RadioButton()
-        RadioButton1 = New RadioButton()
+        rbPerempuan = New RadioButton()
+        rbLaki = New RadioButton()
         DateTimePicker1 = New DateTimePicker()
         Label5 = New Label()
         TextBox2 = New TextBox()
@@ -57,9 +57,6 @@ Partial Class FormBuatAnggota
         Label13 = New Label()
         Label12 = New Label()
         Panel3 = New Panel()
-        Label17 = New Label()
-        Label18 = New Label()
-        TextBox8 = New TextBox()
         DataGridView1 = New DataGridView()
         colNoAnggota = New DataGridViewTextBoxColumn()
         colNamaAnggota = New DataGridViewTextBoxColumn()
@@ -67,6 +64,12 @@ Partial Class FormBuatAnggota
         colNoTelepon = New DataGridViewTextBoxColumn()
         colTanggalDaftar = New DataGridViewTextBoxColumn()
         colStatus = New DataGridViewTextBoxColumn()
+        txtCari = New TextBox()
+        Label18 = New Label()
+        Label17 = New Label()
+        Button1 = New Button()
+        Button2 = New Button()
+        Button3 = New Button()
         PanelDataPribadi.SuspendLayout()
         GroupBox1.SuspendLayout()
         Panel1.SuspendLayout()
@@ -146,8 +149,8 @@ Partial Class FormBuatAnggota
         ' 
         ' GroupBox1
         ' 
-        GroupBox1.Controls.Add(RadioButton2)
-        GroupBox1.Controls.Add(RadioButton1)
+        GroupBox1.Controls.Add(rbPerempuan)
+        GroupBox1.Controls.Add(rbLaki)
         GroupBox1.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         GroupBox1.Location = New Point(12, 250)
         GroupBox1.Name = "GroupBox1"
@@ -156,29 +159,29 @@ Partial Class FormBuatAnggota
         GroupBox1.TabStop = False
         GroupBox1.Text = "Jenis Kelamin"
         ' 
-        ' RadioButton2
+        ' rbPerempuan
         ' 
-        RadioButton2.AutoSize = True
-        RadioButton2.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        RadioButton2.Location = New Point(124, 35)
-        RadioButton2.Name = "RadioButton2"
-        RadioButton2.Size = New Size(118, 27)
-        RadioButton2.TabIndex = 1
-        RadioButton2.TabStop = True
-        RadioButton2.Text = "Perempuan"
-        RadioButton2.UseVisualStyleBackColor = True
+        rbPerempuan.AutoSize = True
+        rbPerempuan.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rbPerempuan.Location = New Point(124, 35)
+        rbPerempuan.Name = "rbPerempuan"
+        rbPerempuan.Size = New Size(118, 27)
+        rbPerempuan.TabIndex = 1
+        rbPerempuan.TabStop = True
+        rbPerempuan.Text = "Perempuan"
+        rbPerempuan.UseVisualStyleBackColor = True
         ' 
-        ' RadioButton1
+        ' rbLaki
         ' 
-        RadioButton1.AutoSize = True
-        RadioButton1.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        RadioButton1.Location = New Point(6, 35)
-        RadioButton1.Name = "RadioButton1"
-        RadioButton1.Size = New Size(96, 27)
-        RadioButton1.TabIndex = 0
-        RadioButton1.TabStop = True
-        RadioButton1.Text = "Laki-Laki"
-        RadioButton1.UseVisualStyleBackColor = True
+        rbLaki.AutoSize = True
+        rbLaki.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rbLaki.Location = New Point(6, 35)
+        rbLaki.Name = "rbLaki"
+        rbLaki.Size = New Size(96, 27)
+        rbLaki.TabIndex = 0
+        rbLaki.TabStop = True
+        rbLaki.Text = "Laki-Laki"
+        rbLaki.UseVisualStyleBackColor = True
         ' 
         ' DateTimePicker1
         ' 
@@ -365,7 +368,7 @@ Partial Class FormBuatAnggota
         ' 
         ComboBox2.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         ComboBox2.FormattingEnabled = True
-        ComboBox2.Items.AddRange(New Object() {"umum", "pelajar", "mahasiswa"})
+        ComboBox2.Items.AddRange(New Object() {"aktif", "nonaktif"})
         ComboBox2.Location = New Point(291, 62)
         ComboBox2.Name = "ComboBox2"
         ComboBox2.Size = New Size(192, 31)
@@ -377,9 +380,9 @@ Partial Class FormBuatAnggota
         Label15.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label15.Location = New Point(291, 39)
         Label15.Name = "Label15"
-        Label15.Size = New Size(109, 20)
+        Label15.Size = New Size(53, 20)
         Label15.TabIndex = 12
-        Label15.Text = "Jenis Anggota"
+        Label15.Text = "Status"
         ' 
         ' DateTimePicker2
         ' 
@@ -432,41 +435,13 @@ Partial Class FormBuatAnggota
         Panel3.BackColor = Color.White
         Panel3.BorderStyle = BorderStyle.Fixed3D
         Panel3.Controls.Add(DataGridView1)
-        Panel3.Controls.Add(TextBox8)
+        Panel3.Controls.Add(txtCari)
         Panel3.Controls.Add(Label18)
         Panel3.Controls.Add(Label17)
         Panel3.Location = New Point(12, 585)
         Panel3.Name = "Panel3"
-        Panel3.Size = New Size(1059, 359)
+        Panel3.Size = New Size(1059, 370)
         Panel3.TabIndex = 4
-        ' 
-        ' Label17
-        ' 
-        Label17.AutoSize = True
-        Label17.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label17.Location = New Point(12, 13)
-        Label17.Name = "Label17"
-        Label17.Size = New Size(160, 28)
-        Label17.TabIndex = 12
-        Label17.Text = "Daftar Anggota"
-        ' 
-        ' Label18
-        ' 
-        Label18.AutoSize = True
-        Label18.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label18.Location = New Point(702, 13)
-        Label18.Name = "Label18"
-        Label18.Size = New Size(49, 28)
-        Label18.TabIndex = 13
-        Label18.Text = "Cari"
-        ' 
-        ' TextBox8
-        ' 
-        TextBox8.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        TextBox8.Location = New Point(748, 15)
-        TextBox8.Name = "TextBox8"
-        TextBox8.Size = New Size(279, 30)
-        TextBox8.TabIndex = 12
         ' 
         ' DataGridView1
         ' 
@@ -526,17 +501,82 @@ Partial Class FormBuatAnggota
         colStatus.Name = "colStatus"
         colStatus.ReadOnly = True
         ' 
+        ' txtCari
+        ' 
+        txtCari.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtCari.Location = New Point(748, 15)
+        txtCari.Name = "txtCari"
+        txtCari.Size = New Size(279, 30)
+        txtCari.TabIndex = 12
+        ' 
+        ' Label18
+        ' 
+        Label18.AutoSize = True
+        Label18.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label18.Location = New Point(702, 13)
+        Label18.Name = "Label18"
+        Label18.Size = New Size(49, 28)
+        Label18.TabIndex = 13
+        Label18.Text = "Cari"
+        ' 
+        ' Label17
+        ' 
+        Label17.AutoSize = True
+        Label17.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label17.Location = New Point(12, 13)
+        Label17.Name = "Label17"
+        Label17.Size = New Size(160, 28)
+        Label17.TabIndex = 12
+        Label17.Text = "Daftar Anggota"
+        ' 
+        ' Button1
+        ' 
+        Button1.BackColor = Color.Blue
+        Button1.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Button1.ForeColor = Color.White
+        Button1.Location = New Point(929, 973)
+        Button1.Name = "Button1"
+        Button1.Size = New Size(126, 50)
+        Button1.TabIndex = 5
+        Button1.Text = "Simpan"
+        Button1.UseVisualStyleBackColor = False
+        ' 
+        ' Button2
+        ' 
+        Button2.BackColor = Color.Yellow
+        Button2.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Button2.Location = New Point(788, 973)
+        Button2.Name = "Button2"
+        Button2.Size = New Size(126, 50)
+        Button2.TabIndex = 6
+        Button2.Text = "Ubah"
+        Button2.UseVisualStyleBackColor = False
+        ' 
+        ' Button3
+        ' 
+        Button3.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Button3.Location = New Point(639, 973)
+        Button3.Name = "Button3"
+        Button3.Size = New Size(126, 50)
+        Button3.TabIndex = 7
+        Button3.Text = "Bersihkan"
+        Button3.UseVisualStyleBackColor = True
+        ' 
         ' FormBuatAnggota
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1097, 1015)
+        ClientSize = New Size(1097, 1055)
+        Controls.Add(Button3)
+        Controls.Add(Button2)
+        Controls.Add(Button1)
         Controls.Add(Panel3)
         Controls.Add(Panel2)
         Controls.Add(Panel1)
         Controls.Add(PanelDataPribadi)
         Controls.Add(Label1)
         Name = "FormBuatAnggota"
+        StartPosition = FormStartPosition.CenterScreen
         Text = "FormBuatAnggota"
         PanelDataPribadi.ResumeLayout(False)
         PanelDataPribadi.PerformLayout()
@@ -559,12 +599,12 @@ Partial Class FormBuatAnggota
     Friend WithEvents Label3 As Label
     Friend WithEvents TextBox1 As TextBox
     Friend WithEvents GroupBox1 As GroupBox
-    Friend WithEvents RadioButton1 As RadioButton
+    Friend WithEvents rbLaki As RadioButton
     Friend WithEvents DateTimePicker1 As DateTimePicker
     Friend WithEvents Label5 As Label
     Friend WithEvents TextBox2 As TextBox
     Friend WithEvents Label4 As Label
-    Friend WithEvents RadioButton2 As RadioButton
+    Friend WithEvents rbPerempuan As RadioButton
     Friend WithEvents ComboBox1 As ComboBox
     Friend WithEvents Label6 As Label
     Friend WithEvents TextBox3 As TextBox
@@ -596,6 +636,9 @@ Partial Class FormBuatAnggota
     Friend WithEvents colNoTelepon As DataGridViewTextBoxColumn
     Friend WithEvents colTanggalDaftar As DataGridViewTextBoxColumn
     Friend WithEvents colStatus As DataGridViewTextBoxColumn
-    Friend WithEvents TextBox8 As TextBox
+    Friend WithEvents txtCari As TextBox
     Friend WithEvents Label18 As Label
+    Friend WithEvents Button1 As Button
+    Friend WithEvents Button2 As Button
+    Friend WithEvents Button3 As Button
 End Class
