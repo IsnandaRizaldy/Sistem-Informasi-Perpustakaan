@@ -417,6 +417,7 @@ Partial Class FormKunjungan
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
+        BackColor = SystemColors.ActiveCaption
         ClientSize = New Size(1084, 687)
         Controls.Add(Panel2)
         Controls.Add(Panel1)
