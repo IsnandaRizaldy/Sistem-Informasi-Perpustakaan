@@ -439,15 +439,15 @@ Public Class FormHalamanDepan
 
     Private Sub TambahUserToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles TambahUserToolStripMenuItem.Click
 
-        FormCreateAccount.Show()
-        Me.Hide()
+        TampilkanHalaman(New FormCreateAccount())
+        ResetMenu()
 
     End Sub
 
     Private Sub LogoutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles LogoutToolStripMenuItem.Click
 
-        Me.Close()
         Me.Show()
+        Me.Close()
 
     End Sub
 

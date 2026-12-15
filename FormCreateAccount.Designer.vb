@@ -156,7 +156,7 @@ Partial Class FormCreateAccount
         cbPeran.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
         cbPeran.DropDownStyle = ComboBoxStyle.DropDownList
         cbPeran.FormattingEnabled = True
-        cbPeran.Items.AddRange(New Object() {"petugas", "admin"})
+        cbPeran.Items.AddRange(New Object() {"petugas", "admin", "direktur"})
         cbPeran.Location = New Point(452, 49)
         cbPeran.Name = "cbPeran"
         cbPeran.Size = New Size(151, 28)
@@ -177,12 +177,12 @@ Partial Class FormCreateAccount
         DataGridView1.AllowUserToDeleteRows = False
         DataGridView1.AllowUserToResizeColumns = False
         DataGridView1.AllowUserToResizeRows = False
+        DataGridView1.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         DataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         DataGridView1.BackgroundColor = Color.White
         DataGridView1.ColumnHeadersHeight = 29
         DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
         DataGridView1.Columns.AddRange(New DataGridViewColumn() {colId, namaLengkap, username, password, role, colStatus, colEdit, colReset, colAksiStatus})
-        DataGridView1.Dock = DockStyle.Fill
         DataGridView1.Location = New Point(0, 0)
         DataGridView1.Name = "DataGridView1"
         DataGridView1.ReadOnly = True
@@ -278,6 +278,7 @@ Partial Class FormCreateAccount
         ' 
         ' tbCari
         ' 
+        tbCari.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         tbCari.Location = New Point(12, 435)
         tbCari.Name = "tbCari"
         tbCari.Size = New Size(445, 27)
@@ -309,6 +310,7 @@ Partial Class FormCreateAccount
         ' 
         ' Panel1
         ' 
+        Panel1.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         Panel1.Controls.Add(tbKataSandi)
         Panel1.Controls.Add(cbPeran)
         Panel1.Controls.Add(tbNamaAkun)
@@ -379,7 +381,7 @@ Partial Class FormCreateAccount
         Controls.Add(Label3)
         Controls.Add(Label2)
         Controls.Add(Label1)
-        MinimumSize = New Size(939, 755)
+        MinimumSize = New Size(815, 436)
         Name = "FormCreateAccount"
         StartPosition = FormStartPosition.CenterScreen
         Text = "Form1"
