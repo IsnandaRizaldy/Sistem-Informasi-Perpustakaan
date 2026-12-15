@@ -81,10 +81,10 @@ Partial Class FormBuatAnggota
         ' Label1
         ' 
         Label1.AutoSize = True
-        Label1.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label1.Font = New Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label1.Location = New Point(12, 9)
         Label1.Name = "Label1"
-        Label1.Size = New Size(299, 31)
+        Label1.Size = New Size(369, 38)
         Label1.TabIndex = 0
         Label1.Text = "Pendaftaran Anggota Baru"
         ' 
@@ -566,6 +566,7 @@ Partial Class FormBuatAnggota
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
+        BackColor = SystemColors.ActiveCaption
         ClientSize = New Size(1097, 1055)
         Controls.Add(Button3)
         Controls.Add(Button2)
