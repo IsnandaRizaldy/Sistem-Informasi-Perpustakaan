@@ -56,6 +56,7 @@ Partial Class FormKunjungan
         colTujuan = New DataGridViewTextBoxColumn()
         lblJumlahPengunjung = New Label()
         Label8 = New Label()
+        Panel4 = New Panel()
         Panel1.SuspendLayout()
         PanelNonAnggota.SuspendLayout()
         GroupBox2.SuspendLayout()
@@ -64,10 +65,12 @@ Partial Class FormKunjungan
         GroupBox1.SuspendLayout()
         Panel2.SuspendLayout()
         CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
+        Panel4.SuspendLayout()
         SuspendLayout()
         ' 
         ' Panel1
         ' 
+        Panel1.AutoScroll = True
         Panel1.BackColor = Color.White
         Panel1.BorderStyle = BorderStyle.Fixed3D
         Panel1.Controls.Add(btnSimpan)
@@ -79,9 +82,10 @@ Partial Class FormKunjungan
         Panel1.Controls.Add(PanelAnggota)
         Panel1.Controls.Add(GroupBox1)
         Panel1.Controls.Add(Label1)
-        Panel1.Location = New Point(12, 12)
+        Panel1.Dock = DockStyle.Left
+        Panel1.Location = New Point(0, 0)
         Panel1.Name = "Panel1"
-        Panel1.Size = New Size(399, 656)
+        Panel1.Size = New Size(399, 389)
         Panel1.TabIndex = 0
         ' 
         ' btnSimpan
@@ -339,14 +343,15 @@ Partial Class FormKunjungan
         ' 
         ' Panel2
         ' 
+        Panel2.AutoScroll = True
         Panel2.BackColor = Color.White
         Panel2.BorderStyle = BorderStyle.Fixed3D
         Panel2.Controls.Add(DataGridView1)
-        Panel2.Controls.Add(lblJumlahPengunjung)
-        Panel2.Controls.Add(Label8)
-        Panel2.Location = New Point(442, 12)
+        Panel2.Controls.Add(Panel4)
+        Panel2.Dock = DockStyle.Fill
+        Panel2.Location = New Point(399, 0)
         Panel2.Name = "Panel2"
-        Panel2.Size = New Size(630, 656)
+        Panel2.Size = New Size(398, 389)
         Panel2.TabIndex = 6
         ' 
         ' DataGridView1
@@ -356,11 +361,12 @@ Partial Class FormKunjungan
         DataGridView1.BackgroundColor = Color.White
         DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         DataGridView1.Columns.AddRange(New DataGridViewColumn() {colJam, colNama, colInstansi, colStatus, colTujuan})
-        DataGridView1.Location = New Point(16, 71)
+        DataGridView1.Dock = DockStyle.Fill
+        DataGridView1.Location = New Point(0, 90)
         DataGridView1.Name = "DataGridView1"
         DataGridView1.RowHeadersVisible = False
         DataGridView1.RowHeadersWidth = 51
-        DataGridView1.Size = New Size(592, 569)
+        DataGridView1.Size = New Size(394, 295)
         DataGridView1.TabIndex = 2
         ' 
         ' colJam
@@ -395,9 +401,10 @@ Partial Class FormKunjungan
         ' 
         ' lblJumlahPengunjung
         ' 
+        lblJumlahPengunjung.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblJumlahPengunjung.AutoSize = True
         lblJumlahPengunjung.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        lblJumlahPengunjung.Location = New Point(492, 22)
+        lblJumlahPengunjung.Location = New Point(255, 27)
         lblJumlahPengunjung.Name = "lblJumlahPengunjung"
         lblJumlahPengunjung.Size = New Size(116, 23)
         lblJumlahPengunjung.TabIndex = 1
@@ -407,19 +414,30 @@ Partial Class FormKunjungan
         ' 
         Label8.AutoSize = True
         Label8.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label8.Location = New Point(16, 15)
+        Label8.Location = New Point(15, 22)
         Label8.Name = "Label8"
         Label8.Size = New Size(218, 31)
         Label8.TabIndex = 0
         Label8.Text = "Kunjungan Hari ini"
         ' 
+        ' Panel4
+        ' 
+        Panel4.Controls.Add(Label8)
+        Panel4.Controls.Add(lblJumlahPengunjung)
+        Panel4.Dock = DockStyle.Top
+        Panel4.Location = New Point(0, 0)
+        Panel4.Name = "Panel4"
+        Panel4.Size = New Size(394, 90)
+        Panel4.TabIndex = 3
+        ' 
         ' FormKunjungan
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1084, 687)
+        ClientSize = New Size(797, 389)
         Controls.Add(Panel2)
         Controls.Add(Panel1)
+        MinimumSize = New Size(815, 436)
         Name = "FormKunjungan"
         Text = "FormKunjungan"
         Panel1.ResumeLayout(False)
@@ -435,8 +453,9 @@ Partial Class FormKunjungan
         GroupBox1.ResumeLayout(False)
         GroupBox1.PerformLayout()
         Panel2.ResumeLayout(False)
-        Panel2.PerformLayout()
         CType(DataGridView1, ComponentModel.ISupportInitialize).EndInit()
+        Panel4.ResumeLayout(False)
+        Panel4.PerformLayout()
         ResumeLayout(False)
     End Sub
 
@@ -474,4 +493,5 @@ Partial Class FormKunjungan
     Friend WithEvents colInstansi As DataGridViewTextBoxColumn
     Friend WithEvents colStatus As DataGridViewTextBoxColumn
     Friend WithEvents colTujuan As DataGridViewTextBoxColumn
+    Friend WithEvents Panel4 As Panel
 End Class
