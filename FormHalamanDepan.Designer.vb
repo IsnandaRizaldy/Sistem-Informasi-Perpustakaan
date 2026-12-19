@@ -35,21 +35,22 @@ Partial Class FormHalamanDepan
         PictureBox2 = New PictureBox()
         PanelSidebar = New Panel()
         PanelLblKatalogBuku = New Panel()
-        PictureBox10 = New PictureBox()
+        pbKatalogBuku = New PictureBox()
         lblKatalogBuku = New Label()
-        PanelLblDaftarKunjungan = New Panel()
-        PictureBox5 = New PictureBox()
-        lblDaftarKunjungan = New Label()
         PanelLblSiklusBuku = New Panel()
-        PictureBox8 = New PictureBox()
+        pbSiklusBuku = New PictureBox()
         lblSiklusBuku = New Label()
+        PanelLblDaftarKunjungan = New Panel()
+        pbDaftarKunjungan = New PictureBox()
+        lblDaftarKunjungan = New Label()
         PanelLblKeanggotaan = New Panel()
-        PictureBox4 = New PictureBox()
+        pbKeanggotaan = New PictureBox()
         lblKeanggotaan = New Label()
         PanelLblBeranda = New Panel()
-        PictureBox9 = New PictureBox()
+        pbBeranda = New PictureBox()
         lblBeranda = New Label()
         PanelKonten = New Panel()
+        DataGridView1 = New DataGridView()
         PanelPintasanGridView = New Panel()
         Button2 = New Button()
         txtPintasanGridView = New TextBox()
@@ -67,7 +68,6 @@ Partial Class FormHalamanDepan
         PanelInformasiTotalBuku = New Panel()
         PictureBox3 = New PictureBox()
         Label3 = New Label()
-        DataGridView1 = New DataGridView()
         TimerJam = New Timer(components)
         PanelBody = New Panel()
         dropdownUser = New ContextMenuStrip(components)
@@ -78,16 +78,17 @@ Partial Class FormHalamanDepan
         CType(PictureBox2, ComponentModel.ISupportInitialize).BeginInit()
         PanelSidebar.SuspendLayout()
         PanelLblKatalogBuku.SuspendLayout()
-        CType(PictureBox10, ComponentModel.ISupportInitialize).BeginInit()
-        PanelLblDaftarKunjungan.SuspendLayout()
-        CType(PictureBox5, ComponentModel.ISupportInitialize).BeginInit()
+        CType(pbKatalogBuku, ComponentModel.ISupportInitialize).BeginInit()
         PanelLblSiklusBuku.SuspendLayout()
-        CType(PictureBox8, ComponentModel.ISupportInitialize).BeginInit()
+        CType(pbSiklusBuku, ComponentModel.ISupportInitialize).BeginInit()
+        PanelLblDaftarKunjungan.SuspendLayout()
+        CType(pbDaftarKunjungan, ComponentModel.ISupportInitialize).BeginInit()
         PanelLblKeanggotaan.SuspendLayout()
-        CType(PictureBox4, ComponentModel.ISupportInitialize).BeginInit()
+        CType(pbKeanggotaan, ComponentModel.ISupportInitialize).BeginInit()
         PanelLblBeranda.SuspendLayout()
-        CType(PictureBox9, ComponentModel.ISupportInitialize).BeginInit()
+        CType(pbBeranda, ComponentModel.ISupportInitialize).BeginInit()
         PanelKonten.SuspendLayout()
+        CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
         PanelPintasanGridView.SuspendLayout()
         tlpInformasiStatistik.SuspendLayout()
         PanelInformasiAnggota.SuspendLayout()
@@ -98,7 +99,6 @@ Partial Class FormHalamanDepan
         CType(iconBukuDipinjam, ComponentModel.ISupportInitialize).BeginInit()
         PanelInformasiTotalBuku.SuspendLayout()
         CType(PictureBox3, ComponentModel.ISupportInitialize).BeginInit()
-        CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
         PanelBody.SuspendLayout()
         dropdownUser.SuspendLayout()
         SuspendLayout()
@@ -226,8 +226,8 @@ Partial Class FormHalamanDepan
         PanelSidebar.AutoScroll = True
         PanelSidebar.BackColor = SystemColors.Control
         PanelSidebar.Controls.Add(PanelLblKatalogBuku)
-        PanelSidebar.Controls.Add(PanelLblDaftarKunjungan)
         PanelSidebar.Controls.Add(PanelLblSiklusBuku)
+        PanelSidebar.Controls.Add(PanelLblDaftarKunjungan)
         PanelSidebar.Controls.Add(PanelLblKeanggotaan)
         PanelSidebar.Controls.Add(PanelLblBeranda)
         PanelSidebar.Dock = DockStyle.Left
@@ -239,111 +239,115 @@ Partial Class FormHalamanDepan
         ' PanelLblKatalogBuku
         ' 
         PanelLblKatalogBuku.BorderStyle = BorderStyle.FixedSingle
-        PanelLblKatalogBuku.Controls.Add(PictureBox10)
+        PanelLblKatalogBuku.Controls.Add(pbKatalogBuku)
         PanelLblKatalogBuku.Controls.Add(lblKatalogBuku)
         PanelLblKatalogBuku.Dock = DockStyle.Top
-        PanelLblKatalogBuku.Location = New Point(0, 240)
+        PanelLblKatalogBuku.Location = New Point(0, 234)
         PanelLblKatalogBuku.Name = "PanelLblKatalogBuku"
-        PanelLblKatalogBuku.Size = New Size(247, 60)
+        PanelLblKatalogBuku.Size = New Size(247, 54)
         PanelLblKatalogBuku.TabIndex = 7
         ' 
-        ' PictureBox10
+        ' pbKatalogBuku
         ' 
-        PictureBox10.BackColor = Color.Transparent
-        PictureBox10.Image = My.Resources.Resources.hitamBookRibbonIcon
-        PictureBox10.Location = New Point(21, 11)
-        PictureBox10.Name = "PictureBox10"
-        PictureBox10.Size = New Size(40, 40)
-        PictureBox10.SizeMode = PictureBoxSizeMode.Zoom
-        PictureBox10.TabIndex = 1
-        PictureBox10.TabStop = False
+        pbKatalogBuku.BorderStyle = BorderStyle.FixedSingle
+        pbKatalogBuku.Cursor = Cursors.Hand
+        pbKatalogBuku.Image = My.Resources.Resources.hitamBookRibbonIcon
+        pbKatalogBuku.Location = New Point(23, 8)
+        pbKatalogBuku.Name = "pbKatalogBuku"
+        pbKatalogBuku.Size = New Size(40, 36)
+        pbKatalogBuku.SizeMode = PictureBoxSizeMode.Zoom
+        pbKatalogBuku.TabIndex = 0
+        pbKatalogBuku.TabStop = False
         ' 
         ' lblKatalogBuku
         ' 
         lblKatalogBuku.Cursor = Cursors.Hand
+        lblKatalogBuku.Dock = DockStyle.Fill
         lblKatalogBuku.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
         lblKatalogBuku.ForeColor = SystemColors.ControlText
-        lblKatalogBuku.Location = New Point(-1, 0)
+        lblKatalogBuku.Location = New Point(0, 0)
         lblKatalogBuku.Name = "lblKatalogBuku"
         lblKatalogBuku.Padding = New Padding(20, 0, 0, 0)
-        lblKatalogBuku.Size = New Size(247, 58)
+        lblKatalogBuku.Size = New Size(245, 52)
         lblKatalogBuku.TabIndex = 2
         lblKatalogBuku.Text = "Katalog Buku"
         lblKatalogBuku.TextAlign = ContentAlignment.MiddleCenter
         ' 
-        ' PanelLblDaftarKunjungan
-        ' 
-        PanelLblDaftarKunjungan.BorderStyle = BorderStyle.FixedSingle
-        PanelLblDaftarKunjungan.Controls.Add(PictureBox5)
-        PanelLblDaftarKunjungan.Controls.Add(lblDaftarKunjungan)
-        PanelLblDaftarKunjungan.Dock = DockStyle.Top
-        PanelLblDaftarKunjungan.Location = New Point(0, 180)
-        PanelLblDaftarKunjungan.Name = "PanelLblDaftarKunjungan"
-        PanelLblDaftarKunjungan.Size = New Size(247, 60)
-        PanelLblDaftarKunjungan.TabIndex = 6
-        ' 
-        ' PictureBox5
-        ' 
-        PictureBox5.BackColor = Color.Transparent
-        PictureBox5.Image = My.Resources.Resources.hitamAssignmentIcon
-        PictureBox5.Location = New Point(21, 10)
-        PictureBox5.Name = "PictureBox5"
-        PictureBox5.Size = New Size(40, 40)
-        PictureBox5.SizeMode = PictureBoxSizeMode.Zoom
-        PictureBox5.TabIndex = 1
-        PictureBox5.TabStop = False
-        ' 
-        ' lblDaftarKunjungan
-        ' 
-        lblDaftarKunjungan.Cursor = Cursors.Hand
-        lblDaftarKunjungan.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
-        lblDaftarKunjungan.ForeColor = SystemColors.ControlText
-        lblDaftarKunjungan.Location = New Point(-1, 0)
-        lblDaftarKunjungan.Name = "lblDaftarKunjungan"
-        lblDaftarKunjungan.Padding = New Padding(50, 0, 0, 0)
-        lblDaftarKunjungan.Size = New Size(247, 58)
-        lblDaftarKunjungan.TabIndex = 2
-        lblDaftarKunjungan.Text = "Daftar Kunjungan"
-        lblDaftarKunjungan.TextAlign = ContentAlignment.MiddleCenter
-        ' 
         ' PanelLblSiklusBuku
         ' 
         PanelLblSiklusBuku.BorderStyle = BorderStyle.FixedSingle
-        PanelLblSiklusBuku.Controls.Add(PictureBox8)
+        PanelLblSiklusBuku.Controls.Add(pbSiklusBuku)
         PanelLblSiklusBuku.Controls.Add(lblSiklusBuku)
         PanelLblSiklusBuku.Dock = DockStyle.Top
-        PanelLblSiklusBuku.Location = New Point(0, 120)
+        PanelLblSiklusBuku.Location = New Point(0, 180)
         PanelLblSiklusBuku.Name = "PanelLblSiklusBuku"
-        PanelLblSiklusBuku.Size = New Size(247, 60)
-        PanelLblSiklusBuku.TabIndex = 5
+        PanelLblSiklusBuku.Size = New Size(247, 54)
+        PanelLblSiklusBuku.TabIndex = 6
         ' 
-        ' PictureBox8
+        ' pbSiklusBuku
         ' 
-        PictureBox8.BackColor = Color.Transparent
-        PictureBox8.Image = My.Resources.Resources.hitamSiklusBukuIcon
-        PictureBox8.Location = New Point(21, 11)
-        PictureBox8.Name = "PictureBox8"
-        PictureBox8.Size = New Size(40, 40)
-        PictureBox8.SizeMode = PictureBoxSizeMode.Zoom
-        PictureBox8.TabIndex = 1
-        PictureBox8.TabStop = False
+        pbSiklusBuku.Cursor = Cursors.Hand
+        pbSiklusBuku.Image = My.Resources.Resources.hitamSiklusBukuIcon
+        pbSiklusBuku.Location = New Point(23, 8)
+        pbSiklusBuku.Name = "pbSiklusBuku"
+        pbSiklusBuku.Size = New Size(40, 36)
+        pbSiklusBuku.SizeMode = PictureBoxSizeMode.Zoom
+        pbSiklusBuku.TabIndex = 0
+        pbSiklusBuku.TabStop = False
         ' 
         ' lblSiklusBuku
         ' 
         lblSiklusBuku.Cursor = Cursors.Hand
-        lblSiklusBuku.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
-        lblSiklusBuku.ForeColor = SystemColors.ControlText
-        lblSiklusBuku.Location = New Point(-1, 0)
+        lblSiklusBuku.Dock = DockStyle.Fill
+        lblSiklusBuku.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblSiklusBuku.Location = New Point(0, 0)
         lblSiklusBuku.Name = "lblSiklusBuku"
-        lblSiklusBuku.Size = New Size(247, 58)
-        lblSiklusBuku.TabIndex = 2
+        lblSiklusBuku.Padding = New Padding(3, 0, 0, 0)
+        lblSiklusBuku.Size = New Size(245, 52)
+        lblSiklusBuku.TabIndex = 1
         lblSiklusBuku.Text = "Siklus Buku"
         lblSiklusBuku.TextAlign = ContentAlignment.MiddleCenter
+        ' 
+        ' PanelLblDaftarKunjungan
+        ' 
+        PanelLblDaftarKunjungan.BorderStyle = BorderStyle.FixedSingle
+        PanelLblDaftarKunjungan.Controls.Add(pbDaftarKunjungan)
+        PanelLblDaftarKunjungan.Controls.Add(lblDaftarKunjungan)
+        PanelLblDaftarKunjungan.Dock = DockStyle.Top
+        PanelLblDaftarKunjungan.Location = New Point(0, 120)
+        PanelLblDaftarKunjungan.Name = "PanelLblDaftarKunjungan"
+        PanelLblDaftarKunjungan.Size = New Size(247, 60)
+        PanelLblDaftarKunjungan.TabIndex = 5
+        ' 
+        ' pbDaftarKunjungan
+        ' 
+        pbDaftarKunjungan.BackColor = Color.Transparent
+        pbDaftarKunjungan.Image = My.Resources.Resources.hitamAssignmentIcon
+        pbDaftarKunjungan.Location = New Point(21, 12)
+        pbDaftarKunjungan.Name = "pbDaftarKunjungan"
+        pbDaftarKunjungan.Size = New Size(40, 36)
+        pbDaftarKunjungan.SizeMode = PictureBoxSizeMode.Zoom
+        pbDaftarKunjungan.TabIndex = 1
+        pbDaftarKunjungan.TabStop = False
+        ' 
+        ' lblDaftarKunjungan
+        ' 
+        lblDaftarKunjungan.Cursor = Cursors.Hand
+        lblDaftarKunjungan.Dock = DockStyle.Fill
+        lblDaftarKunjungan.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
+        lblDaftarKunjungan.ForeColor = SystemColors.ControlText
+        lblDaftarKunjungan.Location = New Point(0, 0)
+        lblDaftarKunjungan.Name = "lblDaftarKunjungan"
+        lblDaftarKunjungan.Padding = New Padding(50, 0, 0, 0)
+        lblDaftarKunjungan.Size = New Size(245, 58)
+        lblDaftarKunjungan.TabIndex = 2
+        lblDaftarKunjungan.Text = "Daftar Kunjungan"
+        lblDaftarKunjungan.TextAlign = ContentAlignment.MiddleCenter
         ' 
         ' PanelLblKeanggotaan
         ' 
         PanelLblKeanggotaan.BorderStyle = BorderStyle.FixedSingle
-        PanelLblKeanggotaan.Controls.Add(PictureBox4)
+        PanelLblKeanggotaan.Controls.Add(pbKeanggotaan)
         PanelLblKeanggotaan.Controls.Add(lblKeanggotaan)
         PanelLblKeanggotaan.Dock = DockStyle.Top
         PanelLblKeanggotaan.Location = New Point(0, 60)
@@ -351,35 +355,36 @@ Partial Class FormHalamanDepan
         PanelLblKeanggotaan.Size = New Size(247, 60)
         PanelLblKeanggotaan.TabIndex = 4
         ' 
-        ' PictureBox4
+        ' pbKeanggotaan
         ' 
-        PictureBox4.BackColor = Color.Transparent
-        PictureBox4.Image = My.Resources.Resources.hitamGroupsIcon
-        PictureBox4.Location = New Point(21, 9)
-        PictureBox4.Name = "PictureBox4"
-        PictureBox4.Size = New Size(40, 40)
-        PictureBox4.SizeMode = PictureBoxSizeMode.Zoom
-        PictureBox4.TabIndex = 1
-        PictureBox4.TabStop = False
+        pbKeanggotaan.BackColor = Color.Transparent
+        pbKeanggotaan.Image = My.Resources.Resources.hitamGroupsIcon
+        pbKeanggotaan.Location = New Point(21, 9)
+        pbKeanggotaan.Name = "pbKeanggotaan"
+        pbKeanggotaan.Size = New Size(40, 40)
+        pbKeanggotaan.SizeMode = PictureBoxSizeMode.Zoom
+        pbKeanggotaan.TabIndex = 1
+        pbKeanggotaan.TabStop = False
         ' 
         ' lblKeanggotaan
         ' 
         lblKeanggotaan.Cursor = Cursors.Hand
+        lblKeanggotaan.Dock = DockStyle.Fill
         lblKeanggotaan.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
         lblKeanggotaan.ForeColor = SystemColors.ControlText
-        lblKeanggotaan.Location = New Point(-1, 0)
+        lblKeanggotaan.Location = New Point(0, 0)
         lblKeanggotaan.Name = "lblKeanggotaan"
         lblKeanggotaan.Padding = New Padding(13, 0, 0, 0)
-        lblKeanggotaan.Size = New Size(247, 58)
+        lblKeanggotaan.Size = New Size(245, 58)
         lblKeanggotaan.TabIndex = 2
         lblKeanggotaan.Text = "Keanggotaan"
         lblKeanggotaan.TextAlign = ContentAlignment.MiddleCenter
         ' 
         ' PanelLblBeranda
         ' 
-        PanelLblBeranda.BackColor = SystemColors.ActiveBorder
-        PanelLblBeranda.BorderStyle = BorderStyle.Fixed3D
-        PanelLblBeranda.Controls.Add(PictureBox9)
+        PanelLblBeranda.BackColor = SystemColors.Control
+        PanelLblBeranda.BorderStyle = BorderStyle.FixedSingle
+        PanelLblBeranda.Controls.Add(pbBeranda)
         PanelLblBeranda.Controls.Add(lblBeranda)
         PanelLblBeranda.Dock = DockStyle.Top
         PanelLblBeranda.Location = New Point(0, 0)
@@ -387,26 +392,28 @@ Partial Class FormHalamanDepan
         PanelLblBeranda.Size = New Size(247, 60)
         PanelLblBeranda.TabIndex = 3
         ' 
-        ' PictureBox9
+        ' pbBeranda
         ' 
-        PictureBox9.BackColor = Color.Transparent
-        PictureBox9.Image = My.Resources.Resources.hitamHomeIcon
-        PictureBox9.Location = New Point(21, 8)
-        PictureBox9.Name = "PictureBox9"
-        PictureBox9.Size = New Size(40, 40)
-        PictureBox9.SizeMode = PictureBoxSizeMode.Zoom
-        PictureBox9.TabIndex = 1
-        PictureBox9.TabStop = False
+        pbBeranda.BackColor = Color.Transparent
+        pbBeranda.Cursor = Cursors.Hand
+        pbBeranda.Image = My.Resources.Resources.hitamHomeIcon
+        pbBeranda.Location = New Point(21, 8)
+        pbBeranda.Name = "pbBeranda"
+        pbBeranda.Size = New Size(40, 40)
+        pbBeranda.SizeMode = PictureBoxSizeMode.Zoom
+        pbBeranda.TabIndex = 1
+        pbBeranda.TabStop = False
         ' 
         ' lblBeranda
         ' 
         lblBeranda.Cursor = Cursors.Hand
+        lblBeranda.Dock = DockStyle.Fill
         lblBeranda.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
         lblBeranda.ForeColor = SystemColors.ControlText
-        lblBeranda.Location = New Point(-1, 0)
+        lblBeranda.Location = New Point(0, 0)
         lblBeranda.Name = "lblBeranda"
-        lblBeranda.Padding = New Padding(0, 0, 25, 0)
-        lblBeranda.Size = New Size(247, 58)
+        lblBeranda.Padding = New Padding(0, 0, 28, 0)
+        lblBeranda.Size = New Size(245, 58)
         lblBeranda.TabIndex = 2
         lblBeranda.Text = "Beranda"
         lblBeranda.TextAlign = ContentAlignment.MiddleCenter
@@ -414,6 +421,7 @@ Partial Class FormHalamanDepan
         ' PanelKonten
         ' 
         PanelKonten.BackColor = SystemColors.Control
+        PanelKonten.Controls.Add(DataGridView1)
         PanelKonten.Controls.Add(PanelPintasanGridView)
         PanelKonten.Controls.Add(tlpInformasiStatistik)
         PanelKonten.Dock = DockStyle.Fill
@@ -422,6 +430,16 @@ Partial Class FormHalamanDepan
         PanelKonten.Size = New Size(815, 436)
         PanelKonten.TabIndex = 2
         ' 
+        ' DataGridView1
+        ' 
+        DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        DataGridView1.Dock = DockStyle.Fill
+        DataGridView1.Location = New Point(0, 254)
+        DataGridView1.Name = "DataGridView1"
+        DataGridView1.RowHeadersWidth = 51
+        DataGridView1.Size = New Size(815, 182)
+        DataGridView1.TabIndex = 10
+        ' 
         ' PanelPintasanGridView
         ' 
         PanelPintasanGridView.BackColor = SystemColors.Control
@@ -429,16 +447,17 @@ Partial Class FormHalamanDepan
         PanelPintasanGridView.Controls.Add(txtPintasanGridView)
         PanelPintasanGridView.Controls.Add(Label12)
         PanelPintasanGridView.Controls.Add(Label7)
+        PanelPintasanGridView.Dock = DockStyle.Top
         PanelPintasanGridView.Location = New Point(0, 195)
         PanelPintasanGridView.Name = "PanelPintasanGridView"
-        PanelPintasanGridView.Size = New Size(1225, 59)
+        PanelPintasanGridView.Size = New Size(815, 59)
         PanelPintasanGridView.TabIndex = 6
         ' 
         ' Button2
         ' 
         Button2.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         Button2.Cursor = Cursors.Hand
-        Button2.Location = New Point(698, 18)
+        Button2.Location = New Point(680, 20)
         Button2.Name = "Button2"
         Button2.Size = New Size(99, 27)
         Button2.TabIndex = 7
@@ -449,7 +468,7 @@ Partial Class FormHalamanDepan
         ' 
         txtPintasanGridView.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         txtPintasanGridView.ForeColor = SystemColors.ScrollBar
-        txtPintasanGridView.Location = New Point(295, 18)
+        txtPintasanGridView.Location = New Point(280, 18)
         txtPintasanGridView.Name = "txtPintasanGridView"
         txtPintasanGridView.Size = New Size(385, 27)
         txtPintasanGridView.TabIndex = 6
@@ -460,7 +479,7 @@ Partial Class FormHalamanDepan
         Label12.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         Label12.AutoSize = True
         Label12.Cursor = Cursors.Hand
-        Label12.Location = New Point(160, 21)
+        Label12.Location = New Point(150, 21)
         Label12.Name = "Label12"
         Label12.Size = New Size(118, 20)
         Label12.TabIndex = 5
@@ -471,8 +490,9 @@ Partial Class FormHalamanDepan
         Label7.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
         Label7.AutoSize = True
         Label7.Cursor = Cursors.Hand
-        Label7.Location = New Point(4, 21)
+        Label7.Location = New Point(10, 21)
         Label7.Name = "Label7"
+        Label7.RightToLeft = RightToLeft.No
         Label7.Size = New Size(135, 20)
         Label7.TabIndex = 5
         Label7.Text = "Kunjungan Terakhir"
@@ -607,23 +627,12 @@ Partial Class FormHalamanDepan
         Label3.TabIndex = 0
         Label3.Text = "Total Buku"
         ' 
-        ' DataGridView1
-        ' 
-        DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridView1.Dock = DockStyle.Fill
-        DataGridView1.Location = New Point(247, 0)
-        DataGridView1.Name = "DataGridView1"
-        DataGridView1.RowHeadersWidth = 51
-        DataGridView1.Size = New Size(815, 436)
-        DataGridView1.TabIndex = 7
-        ' 
         ' TimerJam
         ' 
         ' 
         ' PanelBody
         ' 
         PanelBody.Controls.Add(PanelKonten)
-        PanelBody.Controls.Add(DataGridView1)
         PanelBody.Controls.Add(PanelSidebar)
         PanelBody.Dock = DockStyle.Fill
         PanelBody.Location = New Point(0, 125)
@@ -668,16 +677,17 @@ Partial Class FormHalamanDepan
         CType(PictureBox2, ComponentModel.ISupportInitialize).EndInit()
         PanelSidebar.ResumeLayout(False)
         PanelLblKatalogBuku.ResumeLayout(False)
-        CType(PictureBox10, ComponentModel.ISupportInitialize).EndInit()
-        PanelLblDaftarKunjungan.ResumeLayout(False)
-        CType(PictureBox5, ComponentModel.ISupportInitialize).EndInit()
+        CType(pbKatalogBuku, ComponentModel.ISupportInitialize).EndInit()
         PanelLblSiklusBuku.ResumeLayout(False)
-        CType(PictureBox8, ComponentModel.ISupportInitialize).EndInit()
+        CType(pbSiklusBuku, ComponentModel.ISupportInitialize).EndInit()
+        PanelLblDaftarKunjungan.ResumeLayout(False)
+        CType(pbDaftarKunjungan, ComponentModel.ISupportInitialize).EndInit()
         PanelLblKeanggotaan.ResumeLayout(False)
-        CType(PictureBox4, ComponentModel.ISupportInitialize).EndInit()
+        CType(pbKeanggotaan, ComponentModel.ISupportInitialize).EndInit()
         PanelLblBeranda.ResumeLayout(False)
-        CType(PictureBox9, ComponentModel.ISupportInitialize).EndInit()
+        CType(pbBeranda, ComponentModel.ISupportInitialize).EndInit()
         PanelKonten.ResumeLayout(False)
+        CType(DataGridView1, ComponentModel.ISupportInitialize).EndInit()
         PanelPintasanGridView.ResumeLayout(False)
         PanelPintasanGridView.PerformLayout()
         tlpInformasiStatistik.ResumeLayout(False)
@@ -692,7 +702,6 @@ Partial Class FormHalamanDepan
         PanelInformasiTotalBuku.ResumeLayout(False)
         PanelInformasiTotalBuku.PerformLayout()
         CType(PictureBox3, ComponentModel.ISupportInitialize).EndInit()
-        CType(DataGridView1, ComponentModel.ISupportInitialize).EndInit()
         PanelBody.ResumeLayout(False)
         dropdownUser.ResumeLayout(False)
         ResumeLayout(False)
@@ -712,16 +721,13 @@ Partial Class FormHalamanDepan
     Friend WithEvents Label4 As Label
     Friend WithEvents PanelPintasanGridView As Panel
     Friend WithEvents lblBeranda As Label
-    Friend WithEvents lblKatalogBuku As Label
     Friend WithEvents lblDaftarKunjungan As Label
-    Friend WithEvents lblSiklusBuku As Label
     Friend WithEvents lblKeanggotaan As Label
     Friend WithEvents LabelNamaLengkap As Label
     Friend WithEvents PictureBoxRole As PictureBox
     Friend WithEvents btnLogin As Button
     Friend WithEvents LabelTanggalDanWaktu As Label
     Friend WithEvents Label12 As Label
-    Friend WithEvents DataGridView1 As DataGridView
     Friend WithEvents Button2 As Button
     Friend WithEvents txtPintasanGridView As TextBox
     Friend WithEvents txtNamaPengguna As TextBox
@@ -732,19 +738,22 @@ Partial Class FormHalamanDepan
     Friend WithEvents PictureBox1 As PictureBox
     Friend WithEvents PictureBox3 As PictureBox
     Friend WithEvents iconBukuDipinjam As PictureBox
-    Friend WithEvents PictureBox4 As PictureBox
-    Friend WithEvents PictureBox8 As PictureBox
+    Friend WithEvents pbKeanggotaan As PictureBox
     Friend WithEvents PictureBox7 As PictureBox
     Friend WithEvents PictureBox6 As PictureBox
-    Friend WithEvents PictureBox5 As PictureBox
+    Friend WithEvents pbDaftarKunjungan As PictureBox
     Friend WithEvents PanelLblBeranda As Panel
-    Friend WithEvents PictureBox9 As PictureBox
-    Friend WithEvents PanelLblSiklusBuku As Panel
-    Friend WithEvents PanelLblKeanggotaan As Panel
-    Friend WithEvents PanelLblKatalogBuku As Panel
-    Friend WithEvents PictureBox10 As PictureBox
+    Friend WithEvents pbBeranda As PictureBox
     Friend WithEvents PanelLblDaftarKunjungan As Panel
+    Friend WithEvents PanelLblKeanggotaan As Panel
     Friend WithEvents dropdownUser As ContextMenuStrip
     Friend WithEvents TambahUserToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents LogoutToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents DataGridView1 As DataGridView
+    Friend WithEvents PanelLblKatalogBuku As Panel
+    Friend WithEvents pbKatalogBuku As PictureBox
+    Friend WithEvents PanelLblSiklusBuku As Panel
+    Friend WithEvents pbSiklusBuku As PictureBox
+    Friend WithEvents lblKatalogBuku As Label
+    Friend WithEvents lblSiklusBuku As Label
 End Class

@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FormKunjungan
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class FormKunjungan
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Panel1 = New Panel()
         btnSimpan = New Button()
@@ -56,6 +56,7 @@ Partial Class FormKunjungan
         colTujuan = New DataGridViewTextBoxColumn()
         lblJumlahPengunjung = New Label()
         Label8 = New Label()
+        Panel4 = New Panel()
         Panel1.SuspendLayout()
         PanelNonAnggota.SuspendLayout()
         GroupBox2.SuspendLayout()
@@ -64,10 +65,12 @@ Partial Class FormKunjungan
         GroupBox1.SuspendLayout()
         Panel2.SuspendLayout()
         CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
+        Panel4.SuspendLayout()
         SuspendLayout()
         ' 
         ' Panel1
         ' 
+        Panel1.AutoScroll = True
         Panel1.BackColor = Color.White
         Panel1.BorderStyle = BorderStyle.Fixed3D
         Panel1.Controls.Add(btnSimpan)
@@ -79,15 +82,16 @@ Partial Class FormKunjungan
         Panel1.Controls.Add(PanelAnggota)
         Panel1.Controls.Add(GroupBox1)
         Panel1.Controls.Add(Label1)
-        Panel1.Location = New Point(12, 12)
+        Panel1.Dock = DockStyle.Left
+        Panel1.Location = New Point(0, 0)
         Panel1.Name = "Panel1"
-        Panel1.Size = New Size(399, 656)
+        Panel1.Size = New Size(399, 389)
         Panel1.TabIndex = 0
         ' 
         ' btnSimpan
         ' 
         btnSimpan.BackColor = Color.Blue
-        btnSimpan.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnSimpan.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnSimpan.ForeColor = SystemColors.ButtonHighlight
         btnSimpan.Location = New Point(268, 584)
         btnSimpan.Name = "btnSimpan"
@@ -111,7 +115,7 @@ Partial Class FormKunjungan
         ' 
         ' tbInstansi
         ' 
-        tbInstansi.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        tbInstansi.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         tbInstansi.Location = New Point(3, 100)
         tbInstansi.Name = "tbInstansi"
         tbInstansi.Size = New Size(357, 34)
@@ -128,7 +132,7 @@ Partial Class FormKunjungan
         ' 
         ' tbNamaPengunjung
         ' 
-        tbNamaPengunjung.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        tbNamaPengunjung.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         tbNamaPengunjung.Location = New Point(3, 34)
         tbNamaPengunjung.Name = "tbNamaPengunjung"
         tbNamaPengunjung.Size = New Size(357, 34)
@@ -145,7 +149,7 @@ Partial Class FormKunjungan
         ' 
         ' Button1
         ' 
-        Button1.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Button1.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Button1.Location = New Point(134, 584)
         Button1.Name = "Button1"
         Button1.Size = New Size(119, 56)
@@ -155,7 +159,7 @@ Partial Class FormKunjungan
         ' 
         ' tbKeterangan
         ' 
-        tbKeterangan.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        tbKeterangan.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         tbKeterangan.Location = New Point(6, 516)
         tbKeterangan.Name = "tbKeterangan"
         tbKeterangan.Size = New Size(357, 34)
@@ -164,7 +168,7 @@ Partial Class FormKunjungan
         ' Label6
         ' 
         Label6.AutoSize = True
-        Label6.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label6.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label6.Location = New Point(6, 485)
         Label6.Name = "Label6"
         Label6.Size = New Size(305, 28)
@@ -187,7 +191,7 @@ Partial Class FormKunjungan
         ' rbLainnya
         ' 
         rbLainnya.AutoSize = True
-        rbLainnya.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rbLainnya.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         rbLainnya.Location = New Point(188, 75)
         rbLainnya.Name = "rbLainnya"
         rbLainnya.Size = New Size(99, 32)
@@ -198,7 +202,7 @@ Partial Class FormKunjungan
         ' rbMengembalikan
         ' 
         rbMengembalikan.AutoSize = True
-        rbMengembalikan.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rbMengembalikan.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         rbMengembalikan.Location = New Point(11, 75)
         rbMengembalikan.Name = "rbMengembalikan"
         rbMengembalikan.Size = New Size(174, 32)
@@ -209,7 +213,7 @@ Partial Class FormKunjungan
         ' rbMeminjam
         ' 
         rbMeminjam.AutoSize = True
-        rbMeminjam.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rbMeminjam.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         rbMeminjam.Location = New Point(188, 26)
         rbMeminjam.Name = "rbMeminjam"
         rbMeminjam.Size = New Size(126, 32)
@@ -221,7 +225,7 @@ Partial Class FormKunjungan
         ' 
         rbMembaca.AutoSize = True
         rbMembaca.Checked = True
-        rbMembaca.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rbMembaca.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         rbMembaca.Location = New Point(12, 26)
         rbMembaca.Name = "rbMembaca"
         rbMembaca.Size = New Size(119, 32)
@@ -254,7 +258,7 @@ Partial Class FormKunjungan
         ' lblJenisStatus
         ' 
         lblJenisStatus.AutoSize = True
-        lblJenisStatus.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        lblJenisStatus.Font = New Font("Segoe UI", 9.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         lblJenisStatus.Location = New Point(12, 33)
         lblJenisStatus.Name = "lblJenisStatus"
         lblJenisStatus.Size = New Size(92, 20)
@@ -273,7 +277,7 @@ Partial Class FormKunjungan
         ' 
         ' tbNoAnggota
         ' 
-        tbNoAnggota.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        tbNoAnggota.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         tbNoAnggota.Location = New Point(3, 34)
         tbNoAnggota.Name = "tbNoAnggota"
         tbNoAnggota.Size = New Size(357, 34)
@@ -304,7 +308,7 @@ Partial Class FormKunjungan
         ' 
         rbAnggota.AutoSize = True
         rbAnggota.Checked = True
-        rbAnggota.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rbAnggota.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         rbAnggota.Location = New Point(18, 28)
         rbAnggota.Margin = New Padding(5)
         rbAnggota.Name = "rbAnggota"
@@ -317,7 +321,7 @@ Partial Class FormKunjungan
         ' rbBukanAnggota
         ' 
         rbBukanAnggota.AutoSize = True
-        rbBukanAnggota.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rbBukanAnggota.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         rbBukanAnggota.Location = New Point(154, 28)
         rbBukanAnggota.Name = "rbBukanAnggota"
         rbBukanAnggota.Size = New Size(168, 32)
@@ -329,7 +333,7 @@ Partial Class FormKunjungan
         ' 
         Label1.AutoSize = True
         Label1.BackColor = Color.Transparent
-        Label1.Font = New Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label1.Font = New Font("Segoe UI", 18.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label1.ForeColor = Color.Black
         Label1.Location = New Point(13, 12)
         Label1.Name = "Label1"
@@ -339,14 +343,15 @@ Partial Class FormKunjungan
         ' 
         ' Panel2
         ' 
+        Panel2.AutoScroll = True
         Panel2.BackColor = Color.White
         Panel2.BorderStyle = BorderStyle.Fixed3D
         Panel2.Controls.Add(DataGridView1)
-        Panel2.Controls.Add(lblJumlahPengunjung)
-        Panel2.Controls.Add(Label8)
-        Panel2.Location = New Point(442, 12)
+        Panel2.Controls.Add(Panel4)
+        Panel2.Dock = DockStyle.Fill
+        Panel2.Location = New Point(399, 0)
         Panel2.Name = "Panel2"
-        Panel2.Size = New Size(630, 656)
+        Panel2.Size = New Size(398, 389)
         Panel2.TabIndex = 6
         ' 
         ' DataGridView1
@@ -356,11 +361,12 @@ Partial Class FormKunjungan
         DataGridView1.BackgroundColor = Color.White
         DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         DataGridView1.Columns.AddRange(New DataGridViewColumn() {colJam, colNama, colInstansi, colStatus, colTujuan})
-        DataGridView1.Location = New Point(16, 71)
+        DataGridView1.Dock = DockStyle.Fill
+        DataGridView1.Location = New Point(0, 90)
         DataGridView1.Name = "DataGridView1"
         DataGridView1.RowHeadersVisible = False
         DataGridView1.RowHeadersWidth = 51
-        DataGridView1.Size = New Size(592, 569)
+        DataGridView1.Size = New Size(394, 295)
         DataGridView1.TabIndex = 2
         ' 
         ' colJam
@@ -395,9 +401,10 @@ Partial Class FormKunjungan
         ' 
         ' lblJumlahPengunjung
         ' 
+        lblJumlahPengunjung.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblJumlahPengunjung.AutoSize = True
         lblJumlahPengunjung.Font = New Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        lblJumlahPengunjung.Location = New Point(492, 22)
+        lblJumlahPengunjung.Location = New Point(255, 27)
         lblJumlahPengunjung.Name = "lblJumlahPengunjung"
         lblJumlahPengunjung.Size = New Size(116, 23)
         lblJumlahPengunjung.TabIndex = 1
@@ -407,20 +414,31 @@ Partial Class FormKunjungan
         ' 
         Label8.AutoSize = True
         Label8.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label8.Location = New Point(16, 15)
+        Label8.Location = New Point(15, 22)
         Label8.Name = "Label8"
         Label8.Size = New Size(218, 31)
         Label8.TabIndex = 0
         Label8.Text = "Kunjungan Hari ini"
         ' 
+        ' Panel4
+        ' 
+        Panel4.Controls.Add(Label8)
+        Panel4.Controls.Add(lblJumlahPengunjung)
+        Panel4.Dock = DockStyle.Top
+        Panel4.Location = New Point(0, 0)
+        Panel4.Name = "Panel4"
+        Panel4.Size = New Size(394, 90)
+        Panel4.TabIndex = 3
+        ' 
         ' FormKunjungan
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleDimensions = New SizeF(8.0F, 20.0F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = SystemColors.ActiveCaption
         ClientSize = New Size(1084, 687)
         Controls.Add(Panel2)
         Controls.Add(Panel1)
+        MinimumSize = New Size(815, 436)
         Name = "FormKunjungan"
         Text = "FormKunjungan"
         Panel1.ResumeLayout(False)
@@ -436,8 +454,9 @@ Partial Class FormKunjungan
         GroupBox1.ResumeLayout(False)
         GroupBox1.PerformLayout()
         Panel2.ResumeLayout(False)
-        Panel2.PerformLayout()
         CType(DataGridView1, ComponentModel.ISupportInitialize).EndInit()
+        Panel4.ResumeLayout(False)
+        Panel4.PerformLayout()
         ResumeLayout(False)
     End Sub
 
@@ -475,4 +494,5 @@ Partial Class FormKunjungan
     Friend WithEvents colInstansi As DataGridViewTextBoxColumn
     Friend WithEvents colStatus As DataGridViewTextBoxColumn
     Friend WithEvents colTujuan As DataGridViewTextBoxColumn
+    Friend WithEvents Panel4 As Panel
 End Class

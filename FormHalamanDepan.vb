@@ -4,6 +4,10 @@ Public Class FormHalamanDepan
 
     Private Sub FormHalamanDepan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
+        TampilkanHalaman(New FormBeranda())
+        PanelLblBeranda.BorderStyle = BorderStyle.Fixed3D
+        PanelLblBeranda.BackColor = SystemColors.ActiveBorder
+
         TimerJam.Enabled = True
         TimerJam.Interval = 1000
 
@@ -19,8 +23,139 @@ Public Class FormHalamanDepan
         txtKataSandi_Leave(sender, e)
         btnLogin.Visible = True
 
+        lblKeanggotaan.Enabled = False
+        lblDaftarKunjungan.Enabled = False
+        lblSiklusBuku.Enabled = False
+        lblKatalogBuku.Enabled = False
+        pbKeanggotaan.Enabled = False
+        pbDaftarKunjungan.Enabled = False
+        pbSiklusBuku.Enabled = False
+        pbKatalogBuku.Enabled = False
+
 
     End Sub
+
+    Private Sub TampilkanHalaman(halaman As Form)
+
+        ' Menghapus form yang sebelumnya ditampilkan
+        While PanelKonten.Controls.Count > 0
+            Dim kontrolLama As Control = PanelKonten.Controls(0)
+
+            PanelKonten.Controls.Remove(kontrolLama)
+            kontrolLama.Dispose()
+        End While
+
+        ' Mengatur form agar bisa dimasukkan ke dalam Panel
+        halaman.TopLevel = False
+        halaman.FormBorderStyle = FormBorderStyle.None
+        halaman.Dock = DockStyle.Fill
+
+        ' Memasukkan form ke dalam Panel
+        PanelKonten.Controls.Add(halaman)
+
+        ' Menampilkan form
+        halaman.Show()
+
+    End Sub
+
+
+    Private Sub ResetMenu()
+
+        ' Mengembalikan semua menu ke kondisi normal
+
+        Dim daftarMenu As Panel() = {
+        PanelLblBeranda,
+        PanelLblKeanggotaan,
+        PanelLblDaftarKunjungan,
+        PanelLblSiklusBuku,
+        PanelLblKatalogBuku
+    }
+
+        For Each menu As Panel In daftarMenu
+
+            menu.BackColor = SystemColors.Control
+            menu.BorderStyle = BorderStyle.FixedSingle
+
+        Next
+
+    End Sub
+
+
+    Private Sub AktifkanMenu(menu As Panel)
+
+        ' Reset seluruh menu terlebih dahulu
+        ResetMenu()
+
+        ' Mengubah tampilan menu yang dipilih
+        menu.BackColor = SystemColors.ActiveBorder
+        menu.BorderStyle = BorderStyle.Fixed3D
+
+    End Sub
+
+
+
+    ' Menu Beranda
+    Private Sub pbBeranda_Click(sender As Object, e As EventArgs) Handles pbBeranda.Click
+
+        AktifkanMenu(PanelLblBeranda)
+        TampilkanHalaman(New FormBeranda())
+        PanelLblBeranda.BorderStyle = BorderStyle.Fixed3D
+        PanelLblBeranda.BackColor = SystemColors.ActiveBorder
+
+    End Sub
+
+    Private Sub lblBeranda_Click(sender As Object, e As EventArgs) Handles lblBeranda.Click
+
+        AktifkanMenu(PanelLblBeranda)
+        TampilkanHalaman(New FormBeranda())
+        PanelLblBeranda.BorderStyle = BorderStyle.Fixed3D
+        PanelLblBeranda.BackColor = SystemColors.ActiveBorder
+    End Sub
+
+
+    ' Menu Keanggotaan
+    'Private Sub pbKeanggotaan_Click(sender As Object, e As EventArgs) Handles pbKeanggotaan.Click
+
+    'TampilkanHalaman(New FormAnggota())
+
+    'End Sub
+
+
+    ' Menu Daftar Kunjungan
+    Private Sub pbDaftarKunjungan_Click(sender As Object, e As EventArgs) Handles pbDaftarKunjungan.Click
+
+        AktifkanMenu(PanelLblDaftarKunjungan)
+        TampilkanHalaman(New FormKunjungan())
+        PanelLblDaftarKunjungan.BorderStyle = BorderStyle.Fixed3D
+        PanelLblDaftarKunjungan.BackColor = SystemColors.ActiveBorder
+
+    End Sub
+
+    Private Sub lblDaftarKunjungan_Click(sender As Object, e As EventArgs) Handles lblDaftarKunjungan.Click
+
+        AktifkanMenu(PanelLblDaftarKunjungan)
+        TampilkanHalaman(New FormKunjungan())
+        PanelLblDaftarKunjungan.BorderStyle = BorderStyle.Fixed3D
+        PanelLblDaftarKunjungan.BackColor = SystemColors.ActiveBorder
+
+    End Sub
+
+
+    ' Menu Siklus Buku
+    'Private Sub pbSiklusBuku_Click(sender As Object, e As EventArgs) Handles pbSiklusBuku.Click
+
+    'TampilkanHalaman(New FormSiklusBuku())
+
+    'End Sub
+
+    ' Menu Katalog Buku
+    'Private Sub pbKatalogBuku_Click(sender As Object, e As EventArgs) Handles pbKatalogBuku.Click
+
+    'TampilkanHalaman(New FormKatalogBuku())
+
+    'End Sub
+
+
 
     Private Sub TimerJam_Tick(sender As Object, e As EventArgs) Handles TimerJam.Tick
 
@@ -189,6 +324,15 @@ Public Class FormHalamanDepan
                         LabelNamaLengkap.Visible = True
                         LabelNamaLengkap.Text = nama
 
+                        lblKeanggotaan.Enabled = True
+                        lblDaftarKunjungan.Enabled = True
+                        lblSiklusBuku.Enabled = True
+                        lblKatalogBuku.Enabled = True
+                        pbKeanggotaan.Enabled = True
+                        pbDaftarKunjungan.Enabled = True
+                        pbSiklusBuku.Enabled = True
+                        pbKatalogBuku.Enabled = True
+
                     Case "petugas"
                         LabelNamaDanRole.Visible = True
                         LabelNamaDanRole.Text = "Selamat Datang " & role.ToUpper() & " " & nama & "!"
@@ -198,6 +342,17 @@ Public Class FormHalamanDepan
 
                         LabelNamaLengkap.Visible = True
                         LabelNamaLengkap.Text = nama
+
+                        lblKeanggotaan.Enabled = True
+                        lblDaftarKunjungan.Enabled = True
+                        lblSiklusBuku.Enabled = True
+                        lblKatalogBuku.Enabled = True
+                        pbKeanggotaan.Enabled = True
+                        pbDaftarKunjungan.Enabled = True
+                        pbSiklusBuku.Enabled = True
+                        pbKatalogBuku.Enabled = True
+
+                        TambahUserToolStripMenuItem.Visible = False
 
                     Case Else
                         MessageBox.Show(
@@ -284,14 +439,16 @@ Public Class FormHalamanDepan
 
     Private Sub TambahUserToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles TambahUserToolStripMenuItem.Click
 
-        Me.Hide()
         FormCreateAccount.Show()
+        Me.Hide()
 
     End Sub
 
     Private Sub LogoutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles LogoutToolStripMenuItem.Click
 
-        FormHalamanDepan_Load(sender, e)
+        Me.Close()
+        Me.Show()
 
     End Sub
+
 End Class
