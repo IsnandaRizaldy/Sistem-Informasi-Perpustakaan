@@ -451,4 +451,18 @@ Public Class FormHalamanDepan
 
     End Sub
 
+    Private Sub lblKeanggotaan_Click(sender As Object, e As EventArgs) Handles lblKeanggotaan.Click
+        AktifkanMenu(PanelLblKeanggotaan)
+        TampilkanHalaman(New FormBuatAnggota())
+        PanelLblKeanggotaan.BorderStyle = BorderStyle.Fixed3D
+        PanelLblKeanggotaan.BackColor = SystemColors.ActiveBorder
+    End Sub
+
+    Private Sub lblKatalogBuku_Click(sender As Object, e As EventArgs) Handles lblKatalogBuku.Click
+
+    End Sub
+
+    Private Sub pbKeanggotaan_Click(sender As Object, e As EventArgs) Handles pbKeanggotaan.Click
+
+    End Sub
 End Class

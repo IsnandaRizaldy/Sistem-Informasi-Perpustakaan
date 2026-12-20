@@ -587,7 +587,7 @@ Partial Class FormBuatAnggota
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
-        BackColor = SystemColors.ActiveCaption
+        BackColor = Color.White
         ClientSize = New Size(1097, 1055)
         Controls.Add(btnBersihkan)
         Controls.Add(btnUbah)

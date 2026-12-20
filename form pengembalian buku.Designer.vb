@@ -512,7 +512,7 @@ Partial Class form_pengembalian_buku
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
-        BackColor = SystemColors.ActiveCaption
+        BackColor = Color.White
         ClientSize = New Size(1673, 751)
         Controls.Add(FlowLayoutPanel1)
         Controls.Add(Panel1)
