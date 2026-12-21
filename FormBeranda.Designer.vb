@@ -83,6 +83,7 @@ Partial Class FormBeranda
         ' 
         ' DataGridView1
         ' 
+        DataGridView1.BackgroundColor = Color.White
         DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         DataGridView1.Dock = DockStyle.Fill
         DataGridView1.Location = New Point(0, 254)
@@ -121,9 +122,9 @@ Partial Class FormBeranda
         txtPintasanGridView.ForeColor = SystemColors.ScrollBar
         txtPintasanGridView.Location = New Point(284, 15)
         txtPintasanGridView.Name = "txtPintasanGridView"
+        txtPintasanGridView.PlaceholderText = "Cari"
         txtPintasanGridView.Size = New Size(385, 27)
         txtPintasanGridView.TabIndex = 10
-        txtPintasanGridView.Text = "Cari"
         ' 
         ' Label12
         ' 
