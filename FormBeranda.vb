@@ -35,7 +35,27 @@ Public Class FormBeranda
 
         End Using
 
+    End Sub
 
+    Sub txtPintasanGridView_Enter(sender As Object, e As EventArgs)
+
+        If txtPintasanGridView.Text = "Cari" Then
+
+            txtPintasanGridView.Text = ""
+            txtPintasanGridView.ForeColor = SystemColors.ControlText
+
+        End If
+
+    End Sub
+
+    Sub txtPintasanGridView_Leave(Sender As Object, e As EventArgs)
+
+        If txtPintasanGridView.Text.Trim = "" Then
+
+            txtPintasanGridView.Text = "Cari"
+            txtPintasanGridView.ForeColor = SystemColors.ScrollBar
+
+        End If
 
     End Sub
 

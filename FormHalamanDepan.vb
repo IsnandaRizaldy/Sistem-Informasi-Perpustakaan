@@ -409,28 +409,6 @@ Public Class FormHalamanDepan
         Return False
     End Function
 
-    Sub txtPintasanGridView_Enter(sender As Object, e As EventArgs) Handles txtPintasanGridView.Enter
-
-        If txtPintasanGridView.Text = "Cari" Then
-
-            txtPintasanGridView.Text = ""
-            txtPintasanGridView.ForeColor = SystemColors.ControlText
-
-        End If
-
-    End Sub
-
-    Sub txtPintasanGridView_Leave(Sender As Object, e As EventArgs) Handles txtPintasanGridView.Leave
-
-        If txtPintasanGridView.Text.Trim() = "" Then
-
-            txtPintasanGridView.Text = "Cari"
-            txtPintasanGridView.ForeColor = SystemColors.ScrollBar
-
-        End If
-
-    End Sub
-
     Private Sub PictureBoxRole_Click(sender As Object, e As EventArgs) Handles PictureBoxRole.Click
 
         dropdownUser.Show(PictureBoxRole, New Point(0, PictureBoxRole.Height))
