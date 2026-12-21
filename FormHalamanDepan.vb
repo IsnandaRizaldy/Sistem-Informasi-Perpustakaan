@@ -443,4 +443,8 @@ Public Class FormHalamanDepan
     Private Sub pbKeanggotaan_Click(sender As Object, e As EventArgs) Handles pbKeanggotaan.Click
 
     End Sub
+
+    Private Sub PanelKonten_Paint(sender As Object, e As PaintEventArgs) Handles PanelKonten.Paint
+
+    End Sub
 End Class

@@ -151,7 +151,6 @@ Public Class FormBeranda
         modeTampilan = "pinjaman"
         TampilkanHistoriPinjaman(txtPintasanGridView.Text.Trim())
     End Sub
-    End Sub
 
     Sub txtPintasanGridView_Enter(sender As Object, e As EventArgs)
 
@@ -172,6 +171,7 @@ Public Class FormBeranda
             txtPintasanGridView.ForeColor = SystemColors.ScrollBar
 
         End If
+    End Sub
 
     ' Tombol Cari (sesuaikan nama kontrol jika berbeda di Designer Anda)
     Private Sub btnCari_Click(sender As Object, e As EventArgs) Handles Button2.Click

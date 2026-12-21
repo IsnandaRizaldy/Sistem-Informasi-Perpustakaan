@@ -632,8 +632,6 @@ Partial Class Formtambahbuku
     Friend WithEvents btnDashboard As Button
     Friend WithEvents lblSlogan As Label
     Friend WithEvents lblNamaPerpus As Label
-    Friend WithEvents pnlHeader As Panel
-    Friend WithEvents lblHeader As Label
     Friend WithEvents pnlTambahBuku As Panel
     Friend WithEvents lblStok As Label
     Friend WithEvents lblKategori As Label
@@ -664,4 +662,6 @@ Partial Class Formtambahbuku
     Friend WithEvents Kategori As DataGridViewTextBoxColumn
     Friend WithEvents Stok As DataGridViewTextBoxColumn
     Friend WithEvents Rak As DataGridViewTextBoxColumn
+    Friend WithEvents pnlHeader As Panel
+    Friend WithEvents lblHeader As Label
 End Class
