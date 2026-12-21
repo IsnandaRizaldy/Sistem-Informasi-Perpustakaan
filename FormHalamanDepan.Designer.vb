@@ -55,6 +55,10 @@ Partial Class FormHalamanDepan
         dropdownUser = New ContextMenuStrip(components)
         TambahUserToolStripMenuItem = New ToolStripMenuItem()
         LogoutToolStripMenuItem = New ToolStripMenuItem()
+        FlowLayoutPanel1 = New FlowLayoutPanel()
+        PanelSubMenuSiklusBuku = New Panel()
+        lblSubMenuPengembalian = New Label()
+        lblSubMenuPeminjaman = New Label()
         PanelHeader.SuspendLayout()
         CType(PictureBoxRole, ComponentModel.ISupportInitialize).BeginInit()
         CType(PictureBox2, ComponentModel.ISupportInitialize).BeginInit()
@@ -71,6 +75,8 @@ Partial Class FormHalamanDepan
         CType(pbBeranda, ComponentModel.ISupportInitialize).BeginInit()
         PanelBody.SuspendLayout()
         dropdownUser.SuspendLayout()
+        FlowLayoutPanel1.SuspendLayout()
+        PanelSubMenuSiklusBuku.SuspendLayout()
         SuspendLayout()
         ' 
         ' PanelHeader
@@ -195,11 +201,7 @@ Partial Class FormHalamanDepan
         ' 
         PanelSidebar.AutoScroll = True
         PanelSidebar.BackColor = SystemColors.Control
-        PanelSidebar.Controls.Add(PanelLblKatalogBuku)
-        PanelSidebar.Controls.Add(PanelLblSiklusBuku)
-        PanelSidebar.Controls.Add(PanelLblDaftarKunjungan)
-        PanelSidebar.Controls.Add(PanelLblKeanggotaan)
-        PanelSidebar.Controls.Add(PanelLblBeranda)
+        PanelSidebar.Controls.Add(FlowLayoutPanel1)
         PanelSidebar.Dock = DockStyle.Left
         PanelSidebar.Location = New Point(0, 0)
         PanelSidebar.Name = "PanelSidebar"
@@ -212,9 +214,9 @@ Partial Class FormHalamanDepan
         PanelLblKatalogBuku.Controls.Add(pbKatalogBuku)
         PanelLblKatalogBuku.Controls.Add(lblKatalogBuku)
         PanelLblKatalogBuku.Dock = DockStyle.Top
-        PanelLblKatalogBuku.Location = New Point(0, 234)
+        PanelLblKatalogBuku.Location = New Point(3, 322)
         PanelLblKatalogBuku.Name = "PanelLblKatalogBuku"
-        PanelLblKatalogBuku.Size = New Size(247, 54)
+        PanelLblKatalogBuku.Size = New Size(262, 54)
         PanelLblKatalogBuku.TabIndex = 7
         ' 
         ' pbKatalogBuku
@@ -232,7 +234,6 @@ Partial Class FormHalamanDepan
         ' lblKatalogBuku
         ' 
         lblKatalogBuku.Cursor = Cursors.Hand
-        lblKatalogBuku.Dock = DockStyle.Fill
         lblKatalogBuku.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
         lblKatalogBuku.ForeColor = SystemColors.ControlText
         lblKatalogBuku.Location = New Point(0, 0)
@@ -249,9 +250,9 @@ Partial Class FormHalamanDepan
         PanelLblSiklusBuku.Controls.Add(pbSiklusBuku)
         PanelLblSiklusBuku.Controls.Add(lblSiklusBuku)
         PanelLblSiklusBuku.Dock = DockStyle.Top
-        PanelLblSiklusBuku.Location = New Point(0, 180)
+        PanelLblSiklusBuku.Location = New Point(3, 201)
         PanelLblSiklusBuku.Name = "PanelLblSiklusBuku"
-        PanelLblSiklusBuku.Size = New Size(247, 54)
+        PanelLblSiklusBuku.Size = New Size(262, 54)
         PanelLblSiklusBuku.TabIndex = 6
         ' 
         ' pbSiklusBuku
@@ -268,7 +269,6 @@ Partial Class FormHalamanDepan
         ' lblSiklusBuku
         ' 
         lblSiklusBuku.Cursor = Cursors.Hand
-        lblSiklusBuku.Dock = DockStyle.Fill
         lblSiklusBuku.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblSiklusBuku.Location = New Point(0, 0)
         lblSiklusBuku.Name = "lblSiklusBuku"
@@ -284,9 +284,9 @@ Partial Class FormHalamanDepan
         PanelLblDaftarKunjungan.Controls.Add(pbDaftarKunjungan)
         PanelLblDaftarKunjungan.Controls.Add(lblDaftarKunjungan)
         PanelLblDaftarKunjungan.Dock = DockStyle.Top
-        PanelLblDaftarKunjungan.Location = New Point(0, 120)
+        PanelLblDaftarKunjungan.Location = New Point(3, 135)
         PanelLblDaftarKunjungan.Name = "PanelLblDaftarKunjungan"
-        PanelLblDaftarKunjungan.Size = New Size(247, 60)
+        PanelLblDaftarKunjungan.Size = New Size(262, 60)
         PanelLblDaftarKunjungan.TabIndex = 5
         ' 
         ' pbDaftarKunjungan
@@ -303,7 +303,6 @@ Partial Class FormHalamanDepan
         ' lblDaftarKunjungan
         ' 
         lblDaftarKunjungan.Cursor = Cursors.Hand
-        lblDaftarKunjungan.Dock = DockStyle.Fill
         lblDaftarKunjungan.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
         lblDaftarKunjungan.ForeColor = SystemColors.ControlText
         lblDaftarKunjungan.Location = New Point(0, 0)
@@ -320,9 +319,9 @@ Partial Class FormHalamanDepan
         PanelLblKeanggotaan.Controls.Add(pbKeanggotaan)
         PanelLblKeanggotaan.Controls.Add(lblKeanggotaan)
         PanelLblKeanggotaan.Dock = DockStyle.Top
-        PanelLblKeanggotaan.Location = New Point(0, 60)
+        PanelLblKeanggotaan.Location = New Point(3, 69)
         PanelLblKeanggotaan.Name = "PanelLblKeanggotaan"
-        PanelLblKeanggotaan.Size = New Size(247, 60)
+        PanelLblKeanggotaan.Size = New Size(262, 60)
         PanelLblKeanggotaan.TabIndex = 4
         ' 
         ' pbKeanggotaan
@@ -339,7 +338,6 @@ Partial Class FormHalamanDepan
         ' lblKeanggotaan
         ' 
         lblKeanggotaan.Cursor = Cursors.Hand
-        lblKeanggotaan.Dock = DockStyle.Fill
         lblKeanggotaan.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
         lblKeanggotaan.ForeColor = SystemColors.ControlText
         lblKeanggotaan.Location = New Point(0, 0)
@@ -357,9 +355,9 @@ Partial Class FormHalamanDepan
         PanelLblBeranda.Controls.Add(pbBeranda)
         PanelLblBeranda.Controls.Add(lblBeranda)
         PanelLblBeranda.Dock = DockStyle.Top
-        PanelLblBeranda.Location = New Point(0, 0)
+        PanelLblBeranda.Location = New Point(3, 3)
         PanelLblBeranda.Name = "PanelLblBeranda"
-        PanelLblBeranda.Size = New Size(247, 60)
+        PanelLblBeranda.Size = New Size(262, 60)
         PanelLblBeranda.TabIndex = 3
         ' 
         ' pbBeranda
@@ -377,7 +375,6 @@ Partial Class FormHalamanDepan
         ' lblBeranda
         ' 
         lblBeranda.Cursor = Cursors.Hand
-        lblBeranda.Dock = DockStyle.Fill
         lblBeranda.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold)
         lblBeranda.ForeColor = SystemColors.ControlText
         lblBeranda.Location = New Point(0, 0)
@@ -429,6 +426,54 @@ Partial Class FormHalamanDepan
         LogoutToolStripMenuItem.Size = New Size(163, 24)
         LogoutToolStripMenuItem.Text = "Logout"
         ' 
+        ' FlowLayoutPanel1
+        ' 
+        FlowLayoutPanel1.Controls.Add(PanelLblBeranda)
+        FlowLayoutPanel1.Controls.Add(PanelLblKeanggotaan)
+        FlowLayoutPanel1.Controls.Add(PanelLblDaftarKunjungan)
+        FlowLayoutPanel1.Controls.Add(PanelLblSiklusBuku)
+        FlowLayoutPanel1.Controls.Add(PanelSubMenuSiklusBuku)
+        FlowLayoutPanel1.Controls.Add(PanelLblKatalogBuku)
+        FlowLayoutPanel1.Dock = DockStyle.Fill
+        FlowLayoutPanel1.Location = New Point(0, 0)
+        FlowLayoutPanel1.Name = "FlowLayoutPanel1"
+        FlowLayoutPanel1.Size = New Size(247, 436)
+        FlowLayoutPanel1.TabIndex = 8
+        ' 
+        ' PanelSubMenuSiklusBuku
+        ' 
+        PanelSubMenuSiklusBuku.Controls.Add(lblSubMenuPeminjaman)
+        PanelSubMenuSiklusBuku.Controls.Add(lblSubMenuPengembalian)
+        PanelSubMenuSiklusBuku.Location = New Point(3, 261)
+        PanelSubMenuSiklusBuku.Name = "PanelSubMenuSiklusBuku"
+        PanelSubMenuSiklusBuku.RightToLeft = RightToLeft.No
+        PanelSubMenuSiklusBuku.Size = New Size(250, 55)
+        PanelSubMenuSiklusBuku.TabIndex = 8
+        PanelSubMenuSiklusBuku.Visible = False
+        ' 
+        ' lblSubMenuPengembalian
+        ' 
+        lblSubMenuPengembalian.Dock = DockStyle.Bottom
+        lblSubMenuPengembalian.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblSubMenuPengembalian.Location = New Point(0, 35)
+        lblSubMenuPengembalian.Name = "lblSubMenuPengembalian"
+        lblSubMenuPengembalian.Padding = New Padding(90, 0, 0, 0)
+        lblSubMenuPengembalian.Size = New Size(250, 20)
+        lblSubMenuPengembalian.TabIndex = 0
+        lblSubMenuPengembalian.Text = "Pengembalian"
+        ' 
+        ' lblSubMenuPeminjaman
+        ' 
+        lblSubMenuPeminjaman.Dock = DockStyle.Top
+        lblSubMenuPeminjaman.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblSubMenuPeminjaman.Location = New Point(0, 0)
+        lblSubMenuPeminjaman.Name = "lblSubMenuPeminjaman"
+        lblSubMenuPeminjaman.Padding = New Padding(90, 0, 0, 0)
+        lblSubMenuPeminjaman.RightToLeft = RightToLeft.No
+        lblSubMenuPeminjaman.Size = New Size(250, 20)
+        lblSubMenuPeminjaman.TabIndex = 0
+        lblSubMenuPeminjaman.Text = "Peminjaman"
+        ' 
         ' FormHalamanDepan
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
@@ -458,6 +503,8 @@ Partial Class FormHalamanDepan
         CType(pbBeranda, ComponentModel.ISupportInitialize).EndInit()
         PanelBody.ResumeLayout(False)
         dropdownUser.ResumeLayout(False)
+        FlowLayoutPanel1.ResumeLayout(False)
+        PanelSubMenuSiklusBuku.ResumeLayout(False)
         ResumeLayout(False)
     End Sub
     Friend WithEvents PanelHeader As Panel
@@ -492,4 +539,8 @@ Partial Class FormHalamanDepan
     Friend WithEvents pbSiklusBuku As PictureBox
     Friend WithEvents lblKatalogBuku As Label
     Friend WithEvents lblSiklusBuku As Label
+    Friend WithEvents FlowLayoutPanel1 As FlowLayoutPanel
+    Friend WithEvents PanelSubMenuSiklusBuku As Panel
+    Friend WithEvents lblSubMenuPeminjaman As Label
+    Friend WithEvents lblSubMenuPengembalian As Label
 End Class

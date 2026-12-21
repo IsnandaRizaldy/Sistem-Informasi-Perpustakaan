@@ -64,12 +64,13 @@ Public Class FormHalamanDepan
         ' Mengembalikan semua menu ke kondisi normal
 
         Dim daftarMenu As Panel() = {
-        PanelLblBeranda,
-        PanelLblKeanggotaan,
-        PanelLblDaftarKunjungan,
-        PanelLblSiklusBuku,
-        PanelLblKatalogBuku
-    }
+            PanelLblBeranda,
+            PanelLblKeanggotaan,
+            PanelLblDaftarKunjungan,
+            PanelLblSiklusBuku,
+            PanelLblKatalogBuku,
+            PanelSubMenuSiklusBuku
+        }
 
         For Each menu As Panel In daftarMenu
 
@@ -112,22 +113,24 @@ Public Class FormHalamanDepan
         PanelLblBeranda.BackColor = SystemColors.ActiveBorder
     End Sub
 
+    Private Sub lblKeanggotaan_Click(sender As Object, e As EventArgs) Handles lblKeanggotaan.Click
+        AktifkanMenu(PanelLblKeanggotaan)
+        TampilkanHalaman(New FormBuatAnggota())
+        PanelSubMenuSiklusBuku.Visible = False
+    End Sub
 
-    ' Menu Keanggotaan
-    'Private Sub pbKeanggotaan_Click(sender As Object, e As EventArgs) Handles pbKeanggotaan.Click
-
-    'TampilkanHalaman(New FormAnggota())
-
-    'End Sub
-
+    Private Sub pbKeanggotaan_Click(sender As Object, e As EventArgs) Handles pbKeanggotaan.Click
+        AktifkanMenu(PanelLblKeanggotaan)
+        TampilkanHalaman(New FormBuatAnggota)
+        PanelSubMenuSiklusBuku.Visible = False
+    End Sub
 
     ' Menu Daftar Kunjungan
     Private Sub pbDaftarKunjungan_Click(sender As Object, e As EventArgs) Handles pbDaftarKunjungan.Click
 
         AktifkanMenu(PanelLblDaftarKunjungan)
         TampilkanHalaman(New FormKunjungan())
-        PanelLblDaftarKunjungan.BorderStyle = BorderStyle.Fixed3D
-        PanelLblDaftarKunjungan.BackColor = SystemColors.ActiveBorder
+        PanelSubMenuSiklusBuku.Visible = False
 
     End Sub
 
@@ -135,27 +138,39 @@ Public Class FormHalamanDepan
 
         AktifkanMenu(PanelLblDaftarKunjungan)
         TampilkanHalaman(New FormKunjungan())
-        PanelLblDaftarKunjungan.BorderStyle = BorderStyle.Fixed3D
-        PanelLblDaftarKunjungan.BackColor = SystemColors.ActiveBorder
+        PanelSubMenuSiklusBuku.Visible = False
 
     End Sub
 
+    Private Sub lblKunjungan_Click(sender As Object, e As EventArgs) Handles lblDaftarKunjungan.Click
+        AktifkanMenu(PanelLblDaftarKunjungan)
+        TampilkanHalaman(New FormKunjungan())
+        PanelSubMenuSiklusBuku.Visible = False
+    End Sub
 
-    ' Menu Siklus Buku
-    'Private Sub pbSiklusBuku_Click(sender As Object, e As EventArgs) Handles pbSiklusBuku.Click
+    Private Sub pbKunjungan_Click(sender As Object, e As EventArgs) Handles pbDaftarKunjungan.Click
+        AktifkanMenu(PanelLblDaftarKunjungan)
+        TampilkanHalaman(New FormKunjungan())
+        PanelSubMenuSiklusBuku.Visible = False
+    End Sub
 
-    'TampilkanHalaman(New FormSiklusBuku())
+    Private Sub lblSiklusBuku_Click(sender As Object, e As EventArgs) Handles lblSiklusBuku.Click
+        AktifkanMenu(PanelLblSiklusBuku)
+        PanelSubMenuSiklusBuku.Visible = True
+    End Sub
 
-    'End Sub
+    Private Sub pbSiklusBuku_Click(sender As Object, e As EventArgs) Handles pbSiklusBuku.Click
+        AktifkanMenu(PanelLblSiklusBuku)
+        PanelSubMenuSiklusBuku.Visible = True
+    End Sub
 
-    ' Menu Katalog Buku
-    'Private Sub pbKatalogBuku_Click(sender As Object, e As EventArgs) Handles pbKatalogBuku.Click
+    Private Sub lblSubMenuPeminjaman_Click(sender As Object, e As EventArgs) Handles lblSubMenuPeminjaman.Click
+        TampilkanHalaman(New FormPeminjaman())
+    End Sub
 
-    'TampilkanHalaman(New FormKatalogBuku())
-
-    'End Sub
-
-
+    Private Sub lblSubMenuPengembalian_Click(sender As Object, e As EventArgs) Handles lblSubMenuPengembalian.Click
+        TampilkanHalaman(New form_pengembalian_buku())
+    End Sub
 
     Private Sub TimerJam_Tick(sender As Object, e As EventArgs) Handles TimerJam.Tick
 
@@ -429,22 +444,4 @@ Public Class FormHalamanDepan
 
     End Sub
 
-    Private Sub lblKeanggotaan_Click(sender As Object, e As EventArgs) Handles lblKeanggotaan.Click
-        AktifkanMenu(PanelLblKeanggotaan)
-        TampilkanHalaman(New FormBuatAnggota())
-        PanelLblKeanggotaan.BorderStyle = BorderStyle.Fixed3D
-        PanelLblKeanggotaan.BackColor = SystemColors.ActiveBorder
-    End Sub
-
-    Private Sub lblKatalogBuku_Click(sender As Object, e As EventArgs) Handles lblKatalogBuku.Click
-
-    End Sub
-
-    Private Sub pbKeanggotaan_Click(sender As Object, e As EventArgs) Handles pbKeanggotaan.Click
-
-    End Sub
-
-    Private Sub PanelKonten_Paint(sender As Object, e As PaintEventArgs) Handles PanelKonten.Paint
-
-    End Sub
 End Class

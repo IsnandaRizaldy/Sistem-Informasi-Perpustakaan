@@ -53,7 +53,6 @@ Partial Class form_pengembalian_buku
         Label11 = New Label()
         Label12 = New Label()
         Label13 = New Label()
-        Panel1 = New Panel()
         dgvBuku = New DataGridView()
         colIdDetail = New DataGridViewTextBoxColumn()
         colIdBuku = New DataGridViewTextBoxColumn()
@@ -64,17 +63,17 @@ Partial Class form_pengembalian_buku
         colSudahKembali = New DataGridViewTextBoxColumn()
         colSisa = New DataGridViewTextBoxColumn()
         colTerlambat = New DataGridViewTextBoxColumn()
-        Label15 = New Label()
         FlowLayoutPanel1 = New FlowLayoutPanel()
         btnProses = New Button()
         btnBersihkan = New Button()
+        Panel10 = New Panel()
         GroupBox1.SuspendLayout()
         GroupBox2.SuspendLayout()
         GroupBox3.SuspendLayout()
         CType(numJumlahKembali, ComponentModel.ISupportInitialize).BeginInit()
-        Panel1.SuspendLayout()
         CType(dgvBuku, ComponentModel.ISupportInitialize).BeginInit()
         FlowLayoutPanel1.SuspendLayout()
+        Panel10.SuspendLayout()
         SuspendLayout()
         ' 
         ' GroupBox1
@@ -82,10 +81,11 @@ Partial Class form_pengembalian_buku
         GroupBox1.BackColor = Color.White
         GroupBox1.Controls.Add(Label1)
         GroupBox1.Controls.Add(txtCari)
+        GroupBox1.Dock = DockStyle.Top
         GroupBox1.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        GroupBox1.Location = New Point(12, 35)
+        GroupBox1.Location = New Point(0, 0)
         GroupBox1.Name = "GroupBox1"
-        GroupBox1.Size = New Size(752, 114)
+        GroupBox1.Size = New Size(776, 114)
         GroupBox1.TabIndex = 0
         GroupBox1.TabStop = False
         GroupBox1.Text = "Cari Peminjaman"
@@ -93,7 +93,7 @@ Partial Class form_pengembalian_buku
         ' Label1
         ' 
         Label1.AutoSize = True
-        Label1.Font = New Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label1.Font = New Font("Segoe UI", 12.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label1.Location = New Point(6, 32)
         Label1.Name = "Label1"
         Label1.Size = New Size(289, 28)
@@ -122,9 +122,10 @@ Partial Class form_pengembalian_buku
         GroupBox2.Controls.Add(txtNoAnggota)
         GroupBox2.Controls.Add(Label2)
         GroupBox2.Controls.Add(txtKodePinjam)
-        GroupBox2.Location = New Point(12, 164)
+        GroupBox2.Dock = DockStyle.Top
+        GroupBox2.Location = New Point(0, 114)
         GroupBox2.Name = "GroupBox2"
-        GroupBox2.Size = New Size(752, 206)
+        GroupBox2.Size = New Size(776, 206)
         GroupBox2.TabIndex = 1
         GroupBox2.TabStop = False
         GroupBox2.Text = "Data Anggota"
@@ -248,9 +249,10 @@ Partial Class form_pengembalian_buku
         GroupBox3.Controls.Add(Label11)
         GroupBox3.Controls.Add(Label12)
         GroupBox3.Controls.Add(Label13)
-        GroupBox3.Location = New Point(12, 396)
+        GroupBox3.Dock = DockStyle.Top
+        GroupBox3.Location = New Point(0, 320)
         GroupBox3.Name = "GroupBox3"
-        GroupBox3.Size = New Size(752, 262)
+        GroupBox3.Size = New Size(776, 262)
         GroupBox3.TabIndex = 12
         GroupBox3.TabStop = False
         GroupBox3.Text = "Proses Pengembalian"
@@ -376,29 +378,18 @@ Partial Class form_pengembalian_buku
         Label13.TabIndex = 1
         Label13.Text = "Kode Pinjam"
         ' 
-        ' Panel1
-        ' 
-        Panel1.BackColor = Color.White
-        Panel1.BorderStyle = BorderStyle.Fixed3D
-        Panel1.Controls.Add(dgvBuku)
-        Panel1.Controls.Add(Label15)
-        Panel1.Location = New Point(796, 35)
-        Panel1.Name = "Panel1"
-        Panel1.Size = New Size(865, 623)
-        Panel1.TabIndex = 13
-        ' 
         ' dgvBuku
         ' 
         dgvBuku.AllowUserToResizeRows = False
-        dgvBuku.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         dgvBuku.BackgroundColor = Color.White
         dgvBuku.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         dgvBuku.Columns.AddRange(New DataGridViewColumn() {colIdDetail, colIdBuku, colKodeBuku, colJudul, colJumlah, colJatuhTempo, colSudahKembali, colSisa, colTerlambat})
-        dgvBuku.Location = New Point(15, 55)
+        dgvBuku.Dock = DockStyle.Fill
+        dgvBuku.Location = New Point(0, 633)
         dgvBuku.Name = "dgvBuku"
         dgvBuku.RowHeadersVisible = False
         dgvBuku.RowHeadersWidth = 51
-        dgvBuku.Size = New Size(843, 561)
+        dgvBuku.Size = New Size(776, 100)
         dgvBuku.TabIndex = 1
         ' 
         ' colIdDetail
@@ -408,6 +399,7 @@ Partial Class form_pengembalian_buku
         colIdDetail.MinimumWidth = 6
         colIdDetail.Name = "colIdDetail"
         colIdDetail.Visible = False
+        colIdDetail.Width = 125
         ' 
         ' colIdBuku
         ' 
@@ -416,64 +408,69 @@ Partial Class form_pengembalian_buku
         colIdBuku.MinimumWidth = 6
         colIdBuku.Name = "colIdBuku"
         colIdBuku.Visible = False
+        colIdBuku.Width = 125
         ' 
         ' colKodeBuku
         ' 
         colKodeBuku.DataPropertyName = "kode_buku"
+        colKodeBuku.FillWeight = 86.73267F
         colKodeBuku.HeaderText = "Kode Buku"
         colKodeBuku.MinimumWidth = 6
         colKodeBuku.Name = "colKodeBuku"
+        colKodeBuku.Width = 104
         ' 
         ' colJudul
         ' 
         colJudul.DataPropertyName = "judul"
+        colJudul.FillWeight = 95.07081F
         colJudul.HeaderText = "Judul"
         colJudul.MinimumWidth = 6
         colJudul.Name = "colJudul"
+        colJudul.Width = 114
         ' 
         ' colJumlah
         ' 
         colJumlah.DataPropertyName = "jumlah"
+        colJumlah.FillWeight = 101.334244F
         colJumlah.HeaderText = "Jumlah"
         colJumlah.MinimumWidth = 6
         colJumlah.Name = "colJumlah"
+        colJumlah.Width = 122
         ' 
         ' colJatuhTempo
         ' 
         colJatuhTempo.DataPropertyName = "tanggal_jatuh_tempo"
+        colJatuhTempo.FillWeight = 105.276054F
         colJatuhTempo.HeaderText = "Jatuh Tempo"
         colJatuhTempo.MinimumWidth = 6
         colJatuhTempo.Name = "colJatuhTempo"
+        colJatuhTempo.Width = 126
         ' 
         ' colSudahKembali
         ' 
         colSudahKembali.DataPropertyName = "sudah_kembali"
+        colSudahKembali.FillWeight = 106.60556F
         colSudahKembali.HeaderText = "Sudah Kembali"
         colSudahKembali.MinimumWidth = 6
         colSudahKembali.Name = "colSudahKembali"
+        colSudahKembali.Width = 128
         ' 
         ' colSisa
         ' 
         colSisa.DataPropertyName = "sisa"
+        colSisa.FillWeight = 104.980759F
         colSisa.HeaderText = "Sisa"
         colSisa.MinimumWidth = 6
         colSisa.Name = "colSisa"
+        colSisa.Width = 126
         ' 
         ' colTerlambat
         ' 
+        colTerlambat.FillWeight = 100.000031F
         colTerlambat.HeaderText = "Terlambat"
         colTerlambat.MinimumWidth = 6
         colTerlambat.Name = "colTerlambat"
-        ' 
-        ' Label15
-        ' 
-        Label15.AutoSize = True
-        Label15.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label15.Location = New Point(3, 14)
-        Label15.Name = "Label15"
-        Label15.Size = New Size(247, 28)
-        Label15.TabIndex = 0
-        Label15.Text = "Buku Yang Dikembalikan"
+        colTerlambat.Width = 120
         ' 
         ' FlowLayoutPanel1
         ' 
@@ -481,15 +478,17 @@ Partial Class form_pengembalian_buku
         FlowLayoutPanel1.BorderStyle = BorderStyle.Fixed3D
         FlowLayoutPanel1.Controls.Add(btnProses)
         FlowLayoutPanel1.Controls.Add(btnBersihkan)
-        FlowLayoutPanel1.Location = New Point(12, 673)
+        FlowLayoutPanel1.Dock = DockStyle.Top
+        FlowLayoutPanel1.Location = New Point(0, 582)
         FlowLayoutPanel1.Name = "FlowLayoutPanel1"
-        FlowLayoutPanel1.Size = New Size(414, 66)
+        FlowLayoutPanel1.Size = New Size(776, 66)
         FlowLayoutPanel1.TabIndex = 14
         ' 
         ' btnProses
         ' 
         btnProses.BackColor = Color.Blue
-        btnProses.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnProses.Cursor = Cursors.Hand
+        btnProses.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnProses.ForeColor = Color.White
         btnProses.Location = New Point(3, 3)
         btnProses.Name = "btnProses"
@@ -500,7 +499,8 @@ Partial Class form_pengembalian_buku
         ' 
         ' btnBersihkan
         ' 
-        btnBersihkan.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnBersihkan.Cursor = Cursors.Hand
+        btnBersihkan.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnBersihkan.Location = New Point(267, 3)
         btnBersihkan.Name = "btnBersihkan"
         btnBersihkan.Size = New Size(127, 47)
@@ -508,17 +508,28 @@ Partial Class form_pengembalian_buku
         btnBersihkan.Text = "Bersihkan"
         btnBersihkan.UseVisualStyleBackColor = True
         ' 
+        ' Panel10
+        ' 
+        Panel10.Controls.Add(FlowLayoutPanel1)
+        Panel10.Controls.Add(GroupBox3)
+        Panel10.Controls.Add(GroupBox2)
+        Panel10.Controls.Add(GroupBox1)
+        Panel10.Dock = DockStyle.Top
+        Panel10.Location = New Point(0, 0)
+        Panel10.Name = "Panel10"
+        Panel10.Size = New Size(776, 633)
+        Panel10.TabIndex = 15
+        ' 
         ' form_pengembalian_buku
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleDimensions = New SizeF(8.0F, 20.0F)
         AutoScaleMode = AutoScaleMode.Font
+        AutoScroll = True
+        AutoScrollMargin = New Size(0, 100)
         BackColor = Color.White
-        ClientSize = New Size(1673, 751)
-        Controls.Add(FlowLayoutPanel1)
-        Controls.Add(Panel1)
-        Controls.Add(GroupBox3)
-        Controls.Add(GroupBox2)
-        Controls.Add(GroupBox1)
+        ClientSize = New Size(797, 389)
+        Controls.Add(dgvBuku)
+        Controls.Add(Panel10)
         Name = "form_pengembalian_buku"
         Text = "form_pengembalian_buku"
         GroupBox1.ResumeLayout(False)
@@ -528,10 +539,9 @@ Partial Class form_pengembalian_buku
         GroupBox3.ResumeLayout(False)
         GroupBox3.PerformLayout()
         CType(numJumlahKembali, ComponentModel.ISupportInitialize).EndInit()
-        Panel1.ResumeLayout(False)
-        Panel1.PerformLayout()
         CType(dgvBuku, ComponentModel.ISupportInitialize).EndInit()
         FlowLayoutPanel1.ResumeLayout(False)
+        Panel10.ResumeLayout(False)
         ResumeLayout(False)
     End Sub
 
@@ -566,7 +576,7 @@ Partial Class form_pengembalian_buku
     Friend WithEvents txtCatatan As TextBox
     Friend WithEvents cmbMetode As ComboBox
     Friend WithEvents cmbKondisi As ComboBox
-    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Panel10 As Panel
     Friend WithEvents Label15 As Label
     Friend WithEvents dgvBuku As DataGridView
     Friend WithEvents colIdDetail As DataGridViewTextBoxColumn
